@@ -3,48 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#f7f3ec">
 <script>window.RO=true</script>
 <title>Viagem EUA 2027</title>
 <script>try{var t=JSON.parse(localStorage.getItem("rw-theme")||"null");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: national-park field guide. Sticky top bar with colored tabs; each region owns one color (lake green, rodeo rust, geyser ochre, valley violet). */
 :root{
-  --bg:#f6f4ef; --surface:#fffdf9; --ink:#28211b; --muted:#6a6157; --line:#e0d9cd;
-  --mn:#2e8a62; --mn-soft:#ddf1e6;          /* Minnesota lakes */
-  --jh:#c8522d; --jh-soft:#fbe4da;          /* Jackson, rodeo rust */
-  --ys:#d39a12; --ys-soft:#fcefcc;          /* Yellowstone canyon ochre */
-  --mt:#7353b5; --mt-soft:#ece5fa;          /* Paradise Valley dusk */
-  --sky:#2e86b5; --sky-soft:#dcedf7;        /* Grand Prismatic blue */
-  --alert:#b23a2a; --alert-soft:#fbe1dc;
-  --sky1:#bfe0f2; --sky2:#ffe1b8; --sky3:#ffc9a8;
-  --mtn1:#8fb3c0; --mtn2:#5b8a8c; --mtn3:#2f5a4e; --snow:#ffffff; --bison:#3b2b20;
-  --water:#4fa3c7; --steam:#ffffff; --sun:#f2b33d; --rock:#d8b47a; --prism1:#2c8fc0; --prism2:#f0bd2e; --prism3:#e0662c;
-  --land:#efe8da; --land2:#e6ddca; --park:#bfe0c6;
+  --bg:#f7f3ec; --surface:#ffffff; --ink:#1e2a2f; --muted:#5d686c; --line:#e7e0d3;
+  --mn:#1c7d63; --mn-soft:#dcf0e7;          /* Minnesota lakes, spruce green */
+  --jh:#c24f2c; --jh-soft:#fce5da;          /* Jackson, rodeo terracotta */
+  --ys:#a8730a; --ys-soft:#fcefcf;          /* Yellowstone canyon ochre */
+  --mt:#6a4bb8; --mt-soft:#ede6fb;          /* Paradise Valley dusk */
+  --sky:#256fa3; --sky-soft:#dcebf6;        /* Grand Prismatic blue */
+  --alert:#b8362a; --alert-soft:#fce2dd;
+  --sky1:#a6d2f0; --sky2:#ffe0b6; --sky3:#fdb894;
+  --mtn1:#93b4c6; --mtn2:#5a8790; --mtn3:#2c5a50; --snow:#ffffff; --bison:#3a2a1f;
+  --water:#4aa2cc; --steam:#ffffff; --sun:#f4b23a; --rock:#d8b47a; --prism1:#2c8fc0; --prism2:#f0bd2e; --prism3:#e0662c;
+  --land:#f1eadc; --land2:#e8dfcc; --park:#c2e3c9;
+  --shadow-sm:0 1px 2px rgba(30,42,47,.05),0 2px 8px -2px rgba(30,42,47,.07);
+  --shadow:0 2px 4px rgba(30,42,47,.04),0 14px 32px -14px rgba(30,42,47,.24);
+  --glow1:rgba(37,111,163,.10); --glow2:rgba(244,178,58,.13);
+  --topbar:rgba(255,255,255,.9);
   --font-display:"Zilla Slab","Rockwell",Georgia,serif;
   --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-data:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --radius:12px;
+  --radius:16px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#16140f; --surface:#211d18; --ink:#efe8dd; --muted:#aa9f92; --line:#3a342c;
-  --mn:#62c597; --mn-soft:#183026; --jh:#f08a63; --jh-soft:#3a2219; --ys:#f0bf4a; --ys-soft:#372b12; --mt:#ad94ec; --mt-soft:#272038;
-  --sky:#71bde6; --sky-soft:#162a36; --alert:#f08a78; --alert-soft:#3c211c;
-  --sky1:#1c2c38; --sky2:#3a2a20; --sky3:#40261f; --mtn1:#3d5258; --mtn2:#2d4444; --mtn3:#1d3530; --snow:#d4dad8; --bison:#0c0a08;
-  --water:#2c6680; --steam:#d8dedd; --sun:#d39a35; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
-  --land:#262219; --land2:#2e2920; --park:#22382a;
+  --bg:#0e1418; --surface:#162026; --ink:#e7eef0; --muted:#9aa9ae; --line:#26343b;
+  --mn:#5cd0a5; --mn-soft:#12302a; --jh:#f39572; --jh-soft:#37211b; --ys:#f2c45c; --ys-soft:#30280f; --mt:#b49ff2; --mt-soft:#231f3b;
+  --sky:#78c3ec; --sky-soft:#122a3a; --alert:#f48c7b; --alert-soft:#3a1f1c;
+  --sky1:#15263a; --sky2:#33293a; --sky3:#4a2c2c; --mtn1:#33505c; --mtn2:#26424a; --mtn3:#173430; --snow:#d4dde0; --bison:#070a0b;
+  --water:#2c6a88; --steam:#d8e0e2; --sun:#e0a23a; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
+  --land:#172026; --land2:#1b252b; --park:#1b3a30;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 2px 8px -2px rgba(0,0,0,.3);
+  --shadow:0 2px 4px rgba(0,0,0,.2),0 16px 36px -14px rgba(0,0,0,.6);
+  --glow1:rgba(120,195,236,.07); --glow2:rgba(180,159,242,.07);
+  --topbar:rgba(22,32,38,.9);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#16140f; --surface:#211d18; --ink:#efe8dd; --muted:#aa9f92; --line:#3a342c;
-  --mn:#62c597; --mn-soft:#183026; --jh:#f08a63; --jh-soft:#3a2219; --ys:#f0bf4a; --ys-soft:#372b12; --mt:#ad94ec; --mt-soft:#272038;
-  --sky:#71bde6; --sky-soft:#162a36; --alert:#f08a78; --alert-soft:#3c211c;
-  --sky1:#1c2c38; --sky2:#3a2a20; --sky3:#40261f; --mtn1:#3d5258; --mtn2:#2d4444; --mtn3:#1d3530; --snow:#d4dad8; --bison:#0c0a08;
-  --water:#2c6680; --steam:#d8dedd; --sun:#d39a35; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
-  --land:#262219; --land2:#2e2920; --park:#22382a;
+  --bg:#0e1418; --surface:#162026; --ink:#e7eef0; --muted:#9aa9ae; --line:#26343b;
+  --mn:#5cd0a5; --mn-soft:#12302a; --jh:#f39572; --jh-soft:#37211b; --ys:#f2c45c; --ys-soft:#30280f; --mt:#b49ff2; --mt-soft:#231f3b;
+  --sky:#78c3ec; --sky-soft:#122a3a; --alert:#f48c7b; --alert-soft:#3a1f1c;
+  --sky1:#15263a; --sky2:#33293a; --sky3:#4a2c2c; --mtn1:#33505c; --mtn2:#26424a; --mtn3:#173430; --snow:#d4dde0; --bison:#070a0b;
+  --water:#2c6a88; --steam:#d8e0e2; --sun:#e0a23a; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
+  --land:#172026; --land2:#1b252b; --park:#1b3a30;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 2px 8px -2px rgba(0,0,0,.3);
+  --shadow:0 2px 4px rgba(0,0,0,.2),0 16px 36px -14px rgba(0,0,0,.6);
+  --glow1:rgba(120,195,236,.07); --glow2:rgba(180,159,242,.07);
+  --topbar:rgba(22,32,38,.9);
   color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -451,6 +463,233 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 tr.rec td:first-child{font-weight:700;color:var(--mn)}
 .sources{display:grid;gap:6px;font-size:13.5px;padding-left:18px;margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ==== Visual v3: "trail map" — bold type, app-style navigation, playful motion ==== */
+:root{--font-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--radius:18px;--ease-pop:cubic-bezier(.34,1.56,.64,1)}
+body{font-size:15px;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23888' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M-20 120c60-40 120-50 180-20s130 50 200 10 120-40 180 0'/%3E%3Cpath d='M-20 150c60-35 120-45 180-15s130 45 200 5 120-35 180 5'/%3E%3Cpath d='M-20 300c80-30 140-10 200 25s120 30 190-10 110-30 170 0'/%3E%3Cpath d='M-20 335c80-25 140-5 200 30s120 25 190-15 110-25 170 5'/%3E%3Cpath d='M-20 370c80-20 140 0 200 35s120 20 190-20 110-20 170 10'/%3E%3Cellipse cx='380' cy='210' rx='60' ry='34'/%3E%3Cellipse cx='380' cy='210' rx='34' ry='18'/%3E%3Cellipse cx='110' cy='460' rx='50' ry='26'/%3E%3C/g%3E%3C/svg%3E"),
+   radial-gradient(1100px 520px at 8% -8%,var(--glow1),transparent 62%),radial-gradient(900px 480px at 100% 4%,var(--glow2),transparent 58%),var(--bg);
+  background-attachment:fixed}
+::selection{background:var(--ys-soft);color:var(--ink)}
+h1,h2,h3,h4{letter-spacing:-.022em;font-weight:700}
+.eyebrow{letter-spacing:.14em}
+
+/* ---- top bar: floating glass + pill tabs with icons ---- */
+.topbar{background:var(--topbar);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:0;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 80%,transparent)}
+.topbar::after{display:none}
+.topbar .wrap{min-height:64px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.03em;gap:10px}
+.brand svg{width:38px;height:23px;transition:transform .5s var(--ease-pop)}
+.brand:hover svg{transform:translateX(4px) rotate(-6deg)}
+.brand span{background:linear-gradient(90deg,var(--jh),var(--ys) 55%,var(--mn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{gap:4px;padding:10px 2px;align-items:center}
+.tabind{display:none}
+.tabs button{border:0;border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--muted);gap:7px;transition:background-color .2s,color .2s,transform .25s var(--ease-pop),box-shadow .2s}
+.tabs button i{display:none}
+.tabs button::before{font-size:15px;line-height:1;transition:transform .35s var(--ease-pop)}
+.tabs [data-tab="panorama"]::before{content:"🏔️"}
+.tabs [data-tab="roteiro"]::before{content:"🗺️"}
+.tabs [data-tab="hospedagem"]::before{content:"🛏️"}
+.tabs [data-tab="passeios"]::before{content:"🦬"}
+.tabs [data-tab="restaurantes"]::before{content:"🍔"}
+.tabs [data-tab="reservas"]::before{content:"✅"}
+.tabs [data-tab="orcamento"]::before{content:"💵"}
+.tabs [data-tab="infos"]::before{content:"🧭"}
+.tabs button[aria-selected="true"]{background:var(--tc,var(--sky));color:var(--surface);box-shadow:0 6px 16px -8px var(--tc,var(--sky))}
+.tabs button[aria-selected="true"]::before{transform:scale(1.15) rotate(-8deg)}
+@media (hover:hover){.tabs button:hover{background:color-mix(in srgb,var(--tc,var(--sky)) 14%,transparent);color:var(--ink)}.tabs button[aria-selected="true"]:hover{background:var(--tc);color:var(--surface)}.tabs button:hover::before{transform:scale(1.25) rotate(-10deg)}}
+.tabs button:active{transform:scale(.94)}
+.badge{background:var(--surface);color:var(--alert);font-weight:700;box-shadow:0 0 0 1.5px var(--alert)}
+.tabs button:not([aria-selected="true"]) .badge{background:var(--alert);color:#fff;box-shadow:none;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:translateY(-3px)}90%{transform:none}95%{transform:translateY(-1.5px)}}
+.tabarrow.l{background:linear-gradient(90deg,var(--surface) 55%,transparent)}
+.themebtn{width:42px;height:42px;box-shadow:var(--shadow-sm);border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+
+@media (min-width:761px) and (max-width:1400px){.brand span{display:none}}
+/* ---- mobile: bottom dock navigation, thumb-friendly ---- */
+@media (max-width:760px){
+  .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
+  .topbar .wrap{min-height:56px;justify-content:space-between}
+  .brand span{display:inline!important;font-size:19px}
+  .tabslider{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--topbar);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:24px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08);overflow:hidden}
+  .tabs{padding:6px;gap:2px}
+  .tabs button{flex-direction:column;justify-content:flex-start;gap:3px;padding:7px 4px 6px;font-size:10.5px;line-height:1.15;border-radius:18px;flex:0 0 74px;width:74px;white-space:normal;text-align:center}
+  .tabs button::before{font-size:20px}
+  .tabs button .badge{position:absolute;margin:-4px 0 0 22px;min-width:16px;line-height:16px;font-size:10px}
+  .tabs button{position:relative}
+  .tabarrow{width:30px;font-size:18px}
+  .tabarrow.l{background:linear-gradient(90deg,var(--surface) 40%,transparent);border-radius:24px 0 0 24px}
+  .tabarrow.r{background:linear-gradient(270deg,var(--surface) 40%,transparent);border-radius:0 24px 24px 0}
+  main .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+}
+
+
+/* ---- side drawer menu (mobile) ---- */
+.menubtn{display:none;flex:none;width:42px;height:42px;border-radius:14px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--surface);color:var(--ink);cursor:pointer;padding:0;place-items:center;align-content:center;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease-pop)}
+.menubtn:active{transform:scale(.92)}
+.menubtn span{display:block;width:18px;height:2.5px;border-radius:2px;background:currentColor;transition:width .3s}
+.menubtn span+span{margin-top:5px;width:12px;transform:translateX(-3px)}
+.menubtn:hover span+span{width:18px;transform:none}
+.drawer-bg{position:fixed;inset:0;z-index:40;background:rgba(10,15,20,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:41;width:min(84vw,330px);background:var(--surface);box-shadow:20px 0 50px -20px rgba(0,0,0,.45);transform:translateX(-105%);transition:transform .42s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:0 26px 26px 0;overflow-y:auto}
+body.menu-open .drawer{transform:none}
+body.menu-open .drawer-bg{opacity:1;pointer-events:auto}
+body.menu-open{overflow:hidden}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px}
+.drawer-top b{font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-.03em}
+.drawer-x{width:38px;height:38px;border-radius:12px;border:0;background:color-mix(in srgb,var(--line) 55%,transparent);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.drawer nav{display:grid;gap:6px}
+.drawer nav button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;border-radius:16px;padding:10px 12px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;opacity:0;transform:translateX(-14px);transition:background-color .2s,opacity .35s,transform .45s var(--ease-pop)}
+body.menu-open .drawer nav button{opacity:1;transform:none}
+.drawer nav button .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--tc) 16%,transparent);flex:none}
+.drawer nav button .bd{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--alert);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.drawer nav button:hover{background:color-mix(in srgb,var(--tc) 10%,transparent)}
+.drawer nav button[aria-current="page"]{background:var(--tc);color:var(--surface);box-shadow:0 8px 18px -10px var(--tc)}
+.drawer nav button[aria-current="page"] .ic{background:color-mix(in srgb,var(--surface) 22%,transparent)}
+.drawer-foot{margin-top:auto;padding:18px 8px 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.menubtn{display:flex;flex-direction:column;align-items:center;justify-content:center}.topbar .wrap{gap:10px}.brand{margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer nav button,.drawer-bg{transition:none}}
+
+/* ---- section heads: editorial ---- */
+.panel-head{border-left:0;padding:0 0 0 0;gap:8px;position:relative}
+.panel-head::before{content:"";width:56px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--ys)),color-mix(in srgb,var(--c,var(--ys)) 25%,transparent));margin-bottom:6px}
+.panel-head h2{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.panel-head p{font-size:16px;line-height:1.6}
+#roteiro .panel-head{--c:var(--mn)} #hospedagem .panel-head{--c:var(--mt)} #passeios .panel-head{--c:var(--ys)} #restaurantes .panel-head{--c:var(--jh)} #reservas .panel-head{--c:var(--alert)} #orcamento .panel-head{--c:var(--mt)} #infos .panel-head{--c:var(--sky)}
+h3.sec{font-size:26px;font-weight:800;letter-spacing:-.03em}
+h3.sec::before{content:"";width:26px;height:6px;border-radius:6px;align-self:center;background:linear-gradient(90deg,var(--jh),var(--ys))}
+
+/* ---- surfaces ---- */
+.day,.opt,.pcard,.rcard,.task,.box,.wxf,.wxb,.brows,.mapcard,.tablewrap,.hlist li,.hdays details,.pnav a,.pempty,.zoomctl{border-color:color-mix(in srgb,var(--line) 75%,transparent);box-shadow:var(--shadow-sm)}
+.phase,.phase .face,.pcard,.rcard,.wx,.opt,.day,.task,.leg,.pnav a,.mapcard,.stats>div,.box,.hlist li{transition:transform .35s var(--ease-pop),box-shadow .25s,border-color .25s,background-color .25s}
+@media (hover:hover){
+  .pcard:hover,.rcard:hover,.wx:hover,.opt:hover,.box:hover,.hlist li:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:var(--shadow)}
+  .phase:hover{transform:translateY(-5px) rotate(.4deg)}
+  .phase:hover .front{box-shadow:var(--shadow)}
+  .day:hover,.task:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .pnav a:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+}
+
+/* ---- hero: postcard ---- */
+.hero{border:0;border-radius:28px;box-shadow:var(--shadow)}
+.hero .in{padding:34px 30px 0}
+.hero h1{font-size:clamp(34px,6.4vw,72px);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:16ch}
+.hero p{font-size:16px}
+.hero .eyebrow{display:inline-flex;border-radius:14px!important;align-self:start;justify-self:start;background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px}
+.stats{gap:0;background:transparent;border-top:0;padding:14px;gap:12px;background:linear-gradient(180deg,var(--mtn3),color-mix(in srgb,var(--mtn3) 80%,#000))}
+.stats>div{border:0;border-radius:16px;background:var(--surface);padding:14px 16px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.stats>div::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--cs);opacity:.9}
+.stats>div>*{position:relative;z-index:1}
+.stats .v{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stats .k{font-size:12.5px;margin-top:4px}
+@media (hover:hover){.stats>div:hover{transform:translateY(-3px) rotate(-1deg);background:var(--surface)}}
+.cd span{border-radius:8px;padding:2px 7px}
+@media (max-width:620px){.hero{border-radius:22px}.hero .in{padding:24px 18px 0}.stats{padding:10px;gap:8px}.stats .v{font-size:32px}}
+
+/* ---- phases: ticket stubs ---- */
+.phase .face{border-radius:20px;padding:18px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 16%,transparent)}
+.phase .front{background:linear-gradient(150deg,var(--cs),color-mix(in srgb,var(--cs) 45%,var(--surface)))}
+.phase .front::after{content:"";position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.phase .face{position:relative}
+.phase .n{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.phase .pflip{border-radius:999px}
+
+/* ---- route filter as trail ---- */
+.stop .dot{width:22px;height:22px;transition:transform .35s var(--ease-pop),background-color .2s}
+.stop:hover .dot{transform:scale(1.2)}
+.stop[aria-pressed="true"] .dot{transform:scale(1.25);box-shadow:0 0 0 5px color-mix(in srgb,var(--c,var(--ink)) 20%,transparent)}
+.stop[aria-pressed="true"] .nm{color:var(--c,var(--ink))}
+
+/* ---- days: bold date tabs ---- */
+.day{border-radius:20px}
+.day .date{background:var(--c);color:var(--surface);position:relative}
+.day .date::after{content:"";position:absolute;right:-1px;top:12px;bottom:12px;border-right:2px dashed color-mix(in srgb,var(--surface) 55%,transparent)}
+.day .date .d{font-size:36px;font-weight:800;letter-spacing:-.04em}
+.day .date .wd,.day .date .m{opacity:.92}
+.day h4{font-size:20px;font-weight:700}
+.act{border-left:0;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--line) 32%,transparent)}
+.act.key{background:var(--cs);box-shadow:inset 3px 0 0 var(--c)}
+.act.key small{color:var(--c)}
+.drive{border-radius:8px;padding:2px 8px}
+@media (max-width:560px){.day .date .d{font-size:28px}}
+
+/* ---- lodging: banner + stamp ---- */
+.stay-head{background:var(--c);color:var(--surface);border-radius:20px;padding:16px 20px;position:relative;overflow:hidden}
+.stay-head::after{content:"";position:absolute;right:-30px;bottom:-60px;width:180px;height:140px;background:color-mix(in srgb,var(--surface) 14%,transparent);clip-path:polygon(0 100%,30% 35%,45% 55%,65% 10%,100% 100%)}
+.stay-head h3,.stay-head .nights{color:var(--surface);position:relative;z-index:1}
+.stay-head h3{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.stay-head .pill.rec{background:var(--surface);color:var(--c)}
+.opt{border-radius:20px;padding:20px}
+.opt.chosen{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--shadow);position:relative}
+.opt.chosen::after{content:"✓";position:absolute;top:-12px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--c);color:var(--surface);display:grid;place-items:center;font-weight:800;font-size:18px;transform:rotate(12deg);box-shadow:0 6px 14px -6px var(--c);animation:stamp .6s var(--ease-pop) both}
+@keyframes stamp{from{transform:scale(2.2) rotate(-20deg);opacity:0}to{transform:rotate(12deg);opacity:1}}
+.opt .price{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.choose{border-radius:999px;padding:10px 14px;transition:transform .3s var(--ease-pop),background-color .2s,color .2s}
+.choose:active{transform:scale(.95)}
+
+/* ---- passeios / restaurantes ---- */
+.pnav a{border-radius:18px}
+.pnav .ic,.psec-h .ic{border-radius:14px;transition:transform .4s var(--ease-pop)}
+.pnav a:hover .ic{transform:rotate(-10deg) scale(1.1)}
+.psec-h{border-bottom:0;padding-bottom:0}
+.psec-h h3{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.pcard{border-radius:20px;border-top:0}
+.pimg .pdate{font-weight:800}
+.pbody h4{font-size:19px}
+.pprice .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.rcard{border-radius:20px;border-left:0;position:relative;overflow:hidden;padding-left:22px}
+.rcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.rcard h4{font-size:18px}
+.pseg{border-radius:999px;padding:4px}
+.pseg button{border-radius:999px;padding:7px 14px}
+.pseg button[aria-pressed="true"]{box-shadow:var(--shadow-sm)}
+.chipbtn{box-shadow:var(--shadow-sm);transition:transform .3s var(--ease-pop),background-color .2s,color .2s}
+.chipbtn[aria-pressed="true"]{box-shadow:0 6px 14px -8px var(--c,var(--ink))}
+.fav{transition:transform .35s var(--ease-pop)}
+.fav[aria-pressed="true"]{transform:scale(1.06)}
+.want input,.task input{transition:transform .35s var(--ease-pop)}
+.want input:checked,.task input:checked{transform:scale(1.15)}
+
+/* ---- checklist ---- */
+.progress{height:14px;border-radius:14px;background:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.progress span{border-radius:14px;background:linear-gradient(90deg,var(--mn),var(--sky),var(--mt));background-size:200% 100%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.task{border-radius:16px}
+.task.done{background:color-mix(in srgb,var(--mn-soft) 55%,var(--surface))}
+.task.done label b{text-decoration-color:var(--mn);text-decoration-thickness:2px}
+.when{border-radius:999px;padding:3px 10px}
+
+/* ---- budget ---- */
+.brows{border-radius:20px}
+.bgroup{letter-spacing:.12em;font-size:11.5px}
+.brow input{border-radius:10px}
+.summary{border-radius:24px;padding:22px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,196,120,.32),transparent 55%),linear-gradient(150deg,#2f2c7a 0%,#6e3670 52%,#c2542f 100%);box-shadow:0 22px 44px -18px rgba(58,52,134,.7);overflow:hidden}
+.summary::after{content:"";position:absolute;inset:auto -40px -50px auto;width:220px;height:120px;background:rgba(255,255,255,.08);clip-path:polygon(0 100%,30% 30%,45% 55%,65% 0,100% 100%);pointer-events:none}
+.summary .big{font-size:48px;font-weight:800;letter-spacing:-.04em}
+.seg{border-radius:12px}.seg button{border-radius:9px}
+
+/* ---- map & infos ---- */
+.mapcard{border-radius:22px}
+.maptoggle button{border-radius:999px;padding:6px 12px}
+.leg{border-radius:14px}
+.leg .ic{transition:transform .35s var(--ease-pop)}
+.leg:hover .ic{transform:scale(1.12) rotate(-8deg)}
+.hostintro{border-radius:22px;background:linear-gradient(110deg,var(--mt-soft),color-mix(in srgb,var(--sky-soft) 70%,transparent))}
+.hostic{animation:wave 3s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:none}70%{transform:rotate(14deg)}80%{transform:rotate(-8deg)}90%{transform:rotate(10deg)}}
+.box{border-radius:20px;border-top:0;position:relative;overflow:hidden}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c,var(--line))}
+.note{border-radius:18px;border-left:0;background:linear-gradient(110deg,var(--ys-soft),color-mix(in srgb,var(--ys-soft) 40%,transparent));padding:14px 18px}
+.note::before{content:"🐻 ";font-size:16px}
+.hlist li{border-radius:18px}
+.hdays details{border-radius:16px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--surface))}
+
+/* ---- motion: tab entrance stagger ---- */
+.panel:not([hidden])>*{animation:rise .5s var(--ease-pop) both}
+.panel:not([hidden])>*:nth-child(2){animation-delay:.04s}.panel:not([hidden])>*:nth-child(3){animation-delay:.08s}.panel:not([hidden])>*:nth-child(4){animation-delay:.12s}.panel:not([hidden])>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel:not([hidden])>*,.progress span,.hostic,.opt.chosen::after,.tabs .badge{animation:none!important}.tabs button,.brand svg,.stats>div{transition:none!important}}
 </style>
 </head>
 <body>
@@ -458,6 +697,7 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
 
 <header class="topbar">
   <div class="wrap">
+    <button class="menubtn" id="menuBtn" type="button" aria-label="Abrir menu de abas" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
     <div class="brand">
       <svg viewBox="0 0 64 38" aria-hidden="true"><g fill="var(--bison)"><path d="M8 18 C6 8 14 0 26 0 C36 0 42 4 50 6 C58 8 62 14 60 22 C59 27 54 28 50 28 L16 28 C11 28 8 24 8 18 Z"/><path d="M8 14 C2 14 -2 20 0 26 C2 30 6 30 9 28 Z"/><rect x="14" y="26" width="4" height="12" rx="1.5"/><rect x="22" y="26" width="4" height="12" rx="1.5"/><rect x="44" y="26" width="4" height="12" rx="1.5"/><rect x="52" y="26" width="4" height="12" rx="1.5"/></g></svg>
       <span>USA 2027</span>
@@ -480,6 +720,12 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     <button class="themebtn" id="themeBtn" type="button" aria-label="Trocar para modo escuro" title="Modo claro / escuro"><svg class="sunI" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg></button>
   </div>
 </header>
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Menu de abas" aria-hidden="true" inert>
+  <div class="drawer-top"><b>Para onde?</b><button class="drawer-x" id="drawerX" type="button" aria-label="Fechar menu">×</button></div>
+  <nav id="drawerNav"></nav>
+  <div class="drawer-foot">EUA 2027 · 25/05 a 08/06</div>
+</aside>
 
 <main>
 <div class="wrap">
@@ -1417,26 +1663,14 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
   /* ================= Data: stays ================= */
   const STAYS = [
     {k:"ff",c:"mn",t:"Fergus Falls",booked:true,dates:"25 a 30/05 · 6 noites",opts:[
-      {id:"americinn",tag:"rec",tl:"✓ Reservado: melhor nota",n:"AmericInn by Wyndham Fergus Falls",tp:"Hotel de rede, 526 Western Ave",price:"~US$ 136–199",ps:"média por quarto/noite sem taxas (Tripadvisor, out/2026)",cap:"Suítes e quartos família; para 5, suíte com 2 queens + 1 quarto",bk:"Reservado ✓ · número de quartos e valor A CONFIRMAR",pro:["Nº 1 de Fergus Falls no Tripadvisor: 4,4/5 em 439 avaliações","Café da manhã quente incluído","Piscina coberta e banheira quente"],con:["Mais caro que os outros de rede","Perto da rodovia, do outro lado da cidade: ver a rota até a Hillcrest"],links:[["Rota até a Hillcrest","https://www.google.com/maps/dir/?api=1&origin=AmericInn%2C%20526%20Western%20Ave%2C%20Fergus%20Falls%2C%20MN&destination=610%20Hillcrest%20Dr%2C%20Fergus%20Falls%2C%20MN%2056537"],["Ver no Tripadvisor","https://www.tripadvisor.com/Hotel_Review-g43066-d235294-Reviews-AmericInn_by_Wyndham_Fergus_Falls-Fergus_Falls_Minnesota.html"]]},
+      {id:"americinn",tag:"rec",tl:"✓ Reservado: melhor nota",n:"AmericInn by Wyndham Fergus Falls",tp:"Hotel de rede, 526 Western Ave",cap:"Suítes e quartos família; para 5, suíte com 2 queens + 1 quarto",bk:"Reservado ✓ · valor já acertado",pro:["Nº 1 de Fergus Falls no Tripadvisor: 4,4/5 em 439 avaliações","Café da manhã quente incluído","Piscina coberta e banheira quente"],con:["Mais caro que os outros de rede","Perto da rodovia, do outro lado da cidade: ver a rota até a Hillcrest"],links:[["Rota até a Hillcrest","https://www.google.com/maps/dir/?api=1&origin=AmericInn%2C%20526%20Western%20Ave%2C%20Fergus%20Falls%2C%20MN&destination=610%20Hillcrest%20Dr%2C%20Fergus%20Falls%2C%20MN%2056537"],["Ver no Tripadvisor","https://www.tripadvisor.com/Hotel_Review-g43066-d235294-Reviews-AmericInn_by_Wyndham_Fergus_Falls-Fergus_Falls_Minnesota.html"]]},
     ]},
     {k:"jh",c:"jh",t:"Hotel em Jackson",booked:true,dates:"31/05 a 02/06 + 07/06 · 4 noites",opts:[
-      {id:"fortyniner",tag:"rec",tl:"✓ Reservado: no centro",n:"49'er Inn & Suites",tp:"Hotel, 330 W Pearl St, ~400 m da praça",price:"a partir de ~US$ 275",ps:"referência por noite (Kayak, out/2026); junho A CONFIRMAR",cap:"Suítes com cozinha compacta",bk:"Reservado ✓ · 31/05 a 03/06 e 07 a 08/06 · número de quartos e valor A CONFIRMAR",pro:["Nota 8,2/10 em 2.183 avaliações","A pé da praça e dos restaurantes","Banheira quente"],con:["Quartos mais antigos"],links:[["Ver no Kayak","https://www.kayak.com/Jackson-Hole-Valley-Hotels.f2002593.dr.html"],["Mapa","https://www.google.com/maps/search/?api=1&query=49%27er%20Inn%20%26%20Suites%2C%20330%20W%20Pearl%20St%2C%20Jackson%2C%20WY"],["Ver fotos",gimg("49'er Inn & Suites Jackson WY")]]},
+      {id:"fortyniner",tag:"rec",tl:"✓ Reservado: no centro",n:"49'er Inn & Suites",tp:"Hotel, 330 W Pearl St, ~400 m da praça",cap:"Suítes com cozinha compacta",bk:"Reservado ✓ · 31/05 a 03/06 e 07 a 08/06 · valor já acertado",pro:["Nota 8,2/10 em 2.183 avaliações","A pé da praça e dos restaurantes","Banheira quente"],con:["Quartos mais antigos"],links:[["Ver no Kayak","https://www.kayak.com/Jackson-Hole-Valley-Hotels.f2002593.dr.html"],["Mapa","https://www.google.com/maps/search/?api=1&query=49%27er%20Inn%20%26%20Suites%2C%20330%20W%20Pearl%20St%2C%20Jackson%2C%20WY"],["Ver fotos",gimg("49'er Inn & Suites Jackson WY")]]},
     ]},
     {k:"mt",c:"mt",t:"Perto de Yellowstone",booked:true,dates:"03 a 07/06 · 4 noites",opts:[
       {id:"bisoncreek",tag:"rec",host:true,tl:"✓ Reservado: cabana inteira",n:"Bison Creek Lodge (Airbnb)",tp:"Cabana em Island Park, Idaho, perto do Henry’s Lake, ~20 min da entrada oeste",price:"R$ 26 mil",ps:"total das 4 noites (03 a 07/06) para as 9 pessoas, com taxas; ~R$ 2,9 mil por pessoa",cap:"até 12: 4 quartos, 9 camas, 3 banheiros",bk:"Reservado no Airbnb ✓ · 9 adultos · check-in 03/06 às 16h, checkout 07/06 às 11h",pro:["Nota 4,96 em 158 avaliações, anfitrião Superhost","Casa inteira: um quarto para cada casal e espaço de sobra","Banheira quente, sauna e lareira","Cozinha completa e lavanderia: dá para lavar roupa no meio da viagem"],con:["~20 min a mais por trecho do que dormir em West Yellowstone","Mercado grande só em West Yellowstone ou Jackson: fazer compras antes","Taxa de limpeza e regras de check-in: conferir no anúncio"],links:[["Anúncio no Airbnb","https://www.airbnb.com/rooms/1006249101336097778?adults=5&check_in=2027-06-03&check_out=2027-06-07"]]}
     ]},
-    {k:"glamp",c:"ys",t:"Sugestões de glamping",dates:"ideias, fora do roteiro",sug:true,opts:[
-      {id:"undercanvas",tag:"b",tl:"Mais perto da entrada oeste",n:"Under Canvas West Yellowstone",tp:"Glamping a ~10 min da entrada oeste",price:"US$ 379+",ps:"por tenda/noite (2026); 2027 A CONFIRMAR",cap:"Suite with Kids (até 6) ou Madison River Suite (até 7)",bk:"Site da Under Canvas, assim que abrir 2027",pro:["É só chegar: camas prontas, roupa de cama, aquecedor a lenha","Banheiro privativo nas tendas Deluxe e Suite","~50 min de Old Faithful e ~3h de Jackson","Restaurante e fogueira no local"],con:["O mais caro: para 5 adultos, Suite with Kids ou 2 tendas","Café da manhã à parte, no restaurante do camping","Abertura da temporada 2027 a confirmar"],links:[["Ver fotos",gimg("Under Canvas West Yellowstone tent")],["Site","https://www.undercanvas.com/camps/west-yellowstone/"]]},
-      {id:"dreamcatcher",tag:"b",tl:"Vibe aberta: tipis com vista",n:"Dreamcatcher Tipi Hotel",tp:"Tipis num vale aberto em Gardiner, MT, ~10 min da entrada norte",price:"~US$ 400–440",ps:"média por tipi/noite (Kayak, out/2026); junho ~12% mais barato",cap:"tipi para 5: 2 camas de casal ou king + 2 de solteiro",bk:"Assim que abrir 2027: lota cedo",pro:["Tudo incluso: café da manhã, aquecedores e manta térmica","Nota 9,8 em 481 avaliações","Uma tipi só para os 5","Banheiro com chuveiro quente, aquecido, a poucos passos"],con:["Entrada norte: 05 e 07/06 ficam ~1h mais longos que em West Yellowstone","Mammoth e o vale Lamar ficam perto; Old Faithful a ~1h45"],links:[["Ver fotos",gimg("Dreamcatcher Tipi Hotel Gardiner Montana")],["Hotels.com","https://uk.hotels.com/ho617422/dreamcatcher-tipi-hotel-gardiner-united-states-of-america/"],["Kayak","https://www.kayak.com/Gardiner-Hotels-Dreamcatcher-Tipi-Hotel.2613514.ksp"]]},
-      {id:"dreamin",tag:"b",tl:"A referência: Paradise Valley",n:"Yellowstone Dreamin' Camp",tp:"Glamping em Paradise Valley, MT",price:"~US$ 259",ps:"média por tenda/noite (Up & Away, 2025)",cap:"tenda Premier de ~50 m² para até 6: king + queen + sofá-cama",bk:"Direto com o camping: 406-224-1599",pro:["Tudo incluso: camas prontas, colchão aquecido, aquecedor e café da manhã","Uma tenda só para os 5","Rancho de 10 ha com vista de montanha e fogueira","~45 min da entrada norte; ~1h do aeroporto de Bozeman"],con:["~1h45 de carro até as atrações e ~5h até Jackson","6 banheiros com chuveiro compartilhados","Fica fora do parque","Temporada 2027 a confirmar"],links:[["Ver fotos",gimg("Yellowstone Dreamin Retreat glamping Emigrant")],["Site","https://yellowstonedreamincamp.com/"],["Booking","https://www.booking.com/hotel/us/yellowstone-dreamin-camp-emigrant.html"]]},
-      {id:"ucnorth",tag:"b",tl:"Vibe aberta: Paradise Valley",n:"Under Canvas North Yellowstone",tp:"Tendas safári no Paradise Valley, MT, perto do Dreamin'",price:"a partir de US$ 296",ps:"por tenda/noite (ficha 2026); 2027 A CONFIRMAR",cap:"Suite with Kids: até 4 adultos + 2, ou River Suite para 6",bk:"Site da Under Canvas, assim que abrir 2027",pro:["Mesmo vale aberto do Dreamin', com rio e montanhas","Banheiro privativo em todas as tendas","Restaurante e fogueira no local"],con:["~45 min da entrada norte; ~2h até Canyon","~5h até Jackson no dia 07"],links:[["Ver fotos",gimg("Under Canvas North Yellowstone Paradise Valley")],["Site","https://www.undercanvas.com/camps/north-yellowstone/"]]},
-      {id:"ytipis",tag:"b",tl:"Vibe aberta: tipis",n:"Yellowstone Tipis",tp:"Tipis em Gardiner, MT, a minutos do Arco Roosevelt",price:"~US$ 487",ps:"média por noite (Up & Away, 2025)",cap:"tenda com 2 queens para 4: precisa de mais uma unidade para 5",bk:"Expedia ou direto",pro:["Café da manhã incluso","Cama aquecida e aquecedor","Banheiro privativo para cada tipi"],con:["Não cabe 5 numa unidade só","Entrada norte: dias 05 e 07 mais longos"],links:[["Ver fotos",gimg("Yellowstone Tipis Gardiner Montana")],["Expedia","https://www.expedia.co.uk/Gardiner-Hotels-Yellowstone-Tipis.h105667415.Hotel-Information"]]},
-      {id:"starbell",tag:"b",tl:"Mais barato: 5 numa tenda",n:"Starlight Retreat: Family Bell Tent",tp:"Glamping em Island Park, Idaho, ~20 min da entrada oeste",price:"a partir de US$ 165",ps:"por tenda/noite (site oficial, 2026); 2027 A CONFIRMAR",cap:"até 5: cama king, futon e cama de solteiro com bicama",bk:"Site oficial, assim que abrir 2027",pro:["Menos da metade do Under Canvas","Uma tenda só para os 5","Edredons grossos e roupa de cama incluídos","Abre poucos dias antes do Memorial Day: pega o 03/06"],con:["Banheiro e chuveiro coletivos, a poucos passos","Sem aquecedor: noites de junho podem chegar perto de 0 °C","Cerca de 20 min a mais por trecho do que em West Yellowstone"],links:[["Ver fotos",gimg("Starlight Retreat Yellowstone family bell tent")],["Site","https://starlightretreat.com/tents/starlight-family-bell-tent/"]]},
-      {id:"starsafari",tag:"b",tl:"Barato e espaçoso",n:"Starlight Retreat: Family Safari",tp:"Tenda safári em Island Park, Idaho",price:"a partir de US$ 198",ps:"por tenda/noite (site oficial, 2026); 2027 A CONFIRMAR",cap:"até 7: cama king, 2 beliches e futon",bk:"Site oficial, assim que abrir 2027",pro:["Sobra espaço para 5 e as malas","Mesmo camping da bell tent, com fogueira e vista de montanha"],con:["Banheiro coletivo","Sem aquecedor nem isolamento","Beliches: 2 pessoas dormem em cima"],links:[["Ver fotos",gimg("Starlight Retreat Yellowstone family safari tent")],["Site","https://starlightretreat.com/tents/starlight-family-safari/"]]},
-      {id:"startipi",tag:"b",tl:"O mais diferente",n:"Starlight Retreat: Grand Tipi",tp:"Tipi de lona em Island Park, Idaho",price:"a partir de US$ 235",ps:"por tipi/noite (site oficial, 2026); 2027 A CONFIRMAR",cap:"até 5: cama king, daybed com bicama e futon",bk:"Site oficial, assim que abrir 2027",pro:["Experiência de tipi, bem fotogênica","Ainda bem mais barato que o Under Canvas"],con:["Banheiro coletivo","Sem aquecedor"],links:[["Ver fotos",gimg("Starlight Retreat Yellowstone grand tipi")],["Site","https://starlightretreat.com/tents/starlight-grand-tipi/"]]},
-      {id:"belltent",tag:"b",tl:"Alternativa barata",n:"Yellowstone Glamping, Henrys Lake",tp:"Bell tent para 5 ou tipi para 7, Island Park, Idaho",price:"a partir de ~US$ 152",ps:"por noite (Booking, out/2026); 2027 A CONFIRMAR",cap:"bell tent: king + 3 camas dobráveis + sofá-cama; tipi: até 7",bk:"Vrbo, Expedia ou Booking",pro:["Toalhas e roupa de cama incluídas","Tipi tem bateria solar para luz e celular","Fogueira comunitária com s'mores"],con:["Fora da rede elétrica","Banheiro coletivo; avaliações citam água quente que acaba de manhã","Temporada do tipi começa em junho: confirmar 05/06"],links:[["Ver fotos",gimg("Yellowstone Family Tipi Henrys Lake Island Park")],["Bell tent (Vrbo)","https://www.vrbo.com/pt-br/imovel/p3114454vb"],["Tipi (Expedia)","https://www.expedia.co.uk/Island-Park-Hotels-Yellowstone-Family-Tipi-Sleeps-7.h90288712.Hotel-Information"]]},
-      {id:"wander",tag:"b",tl:"Mais simples",n:"Wander Camp Yellowstone",tp:"Bell tents num rancho em Island Park, Idaho",price:"~US$ 144",ps:"média por tenda/noite (Up & Away, 2025)",cap:"até 3 por tenda: precisa de 2 tendas para 5",bk:"Hotels.com ou Airbnb",pro:["Aquecedor a propano opcional (US$ 20/noite)","Restaurante simples no local"],con:["2 tendas: sai parecido com o Starlight","Sem eletricidade; levar toalha","Banheiro coletivo, água não potável"],links:[["Ver fotos",gimg("Wander Camp Yellowstone bell tent")],["Hotels.com","https://www.hotels.com/ho1969162240/wander-camp-yellowstone-island-park-united-states-of-america/"]]}
-    ]}
   ];
   const STAY_DEFAULT = {ff:"americinn",jh:"fortyniner",mt:"bisoncreek"};
   const PH_STAY = {mn:"ff",jh:"jh",ys:"mt",mt:"mt"};
@@ -1499,7 +1733,7 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
         s.opts.map(o => '<article class="opt'+(o.id===chosen?' chosen':'')+'">'+
           '<div><span class="pill '+o.tag+'">'+esc(o.tl)+'</span></div>'+
           '<h4>'+esc(o.n)+'</h4><div class="place">'+esc(o.tp)+'</div>'+
-          (o.price.indexOf("A CONFIRMAR")>=0 ? '<div>Preço '+TBC+(o.ps?' <span class="hint">'+esc(o.ps)+'</span>':'')+'</div>' : '<div class="price">'+esc(o.price)+(o.ps?' <small>'+esc(o.ps)+'</small>':'')+'</div>')+
+          (!o.price ? '' : o.price.indexOf("A CONFIRMAR")>=0 ? '<div>Preço '+TBC+(o.ps?' <span class="hint">'+esc(o.ps)+'</span>':'')+'</div>' : '<div class="price">'+esc(o.price)+(o.ps?' <small>'+esc(o.ps)+'</small>':'')+'</div>')+
           '<dl><dt>Cabem</dt><dd>'+esc(o.cap)+'</dd><dt>Reservar</dt><dd>'+esc(o.bk)+'</dd></dl>'+
           '<ul class="pro">'+o.pro.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
           '<ul class="con">'+o.con.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
@@ -1614,8 +1848,8 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
   const TASKS = [
     {id:"glamping",w:"now",wl:"Feito",done:true,t:"Cabana Bison Creek Lodge reservada no Airbnb (03 a 07/06, 4 noites)",d:"Reservado ✓ para 9 adultos. Check-in 03/06 a partir das 16h, checkout 07/06 até 11h."},
     {id:"horse",w:"soon",wl:"Em breve",t:"Reservar o passeio a cavalo no Jackson Lake Lodge (01/06, tarde)",d:"Por telefone (+1 307-543-2811) ou e-mail gtlcreservations@vailresorts.com. Passar altura, peso, idade e experiência de cada um. Saídas de até 6: pedir duas seguidas."},
-    {id:"hotel-jac",w:"now",wl:"Feito",done:true,t:"Hotel de Jackson reservado: 49'er Inn & Suites (31/05 a 03/06 e 07 a 08/06)",d:"Reservado ✓ no centro, 330 W Pearl St, ~400 m da praça. Conferir número de quartos e valor."},
-    {id:"hotel-ff",w:"now",wl:"Feito",done:true,t:"Hotel de Fergus Falls reservado: AmericInn by Wyndham",d:"Reservado ✓ na 526 Western Ave. Conferir número de quartos e valor."},
+    {id:"hotel-jac",w:"now",wl:"Feito",done:true,t:"Hotel de Jackson reservado: 49'er Inn & Suites (31/05 a 03/06 e 07 a 08/06)",d:"Reservado ✓ no centro, 330 W Pearl St, ~400 m da praça. Valor já acertado."},
+    {id:"hotel-ff",w:"now",wl:"Feito",done:true,t:"Hotel de Fergus Falls reservado: AmericInn by Wyndham",d:"Reservado ✓ na 526 Western Ave. Valor já acertado."},
     {id:"vistos",w:"now",wl:"Agora",t:"Conferir vistos americanos de todos",d:"Precisam estar válidos até junho/2027."},
     {id:"horarios-escola",w:"now",wl:"Agora",t:"Pedir à Hillcrest os horários do jantar dos pais e da formatura",d:"Fecha os dias 27 e 30/05."},
     {id:"ideias",w:"soon",wl:"Até nov/2026",t:"Decidir as ideias de passeio",d:"Rodeio, flutuação, coaster, bondinho, Hayden Valley."},
@@ -1647,8 +1881,8 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
 
   /* ================= Orçamento ================= */
   const BUD0 = [
-    {g:"Hospedagem",c:"mt",id:"ff",l:"Fergus Falls",n:"AmericInn by Wyndham, reservado ✓; por noite, valor A CONFIRMAR",p:170,q:6},
-    {g:"Hospedagem",c:"mt",id:"jh",l:"Hotel em Jackson (49'er Inn & Suites)",n:"reservado ✓; por noite, valor A CONFIRMAR",p:340,q:4},
+    {g:"Hospedagem",c:"mt",id:"ff",l:"Fergus Falls",n:"AmericInn by Wyndham, reservado ✓; valor já acertado",p:170,q:6},
+    {g:"Hospedagem",c:"mt",id:"jh",l:"Hotel em Jackson (49'er Inn & Suites)",n:"reservado ✓; valor já acertado",p:340,q:4},
     {g:"Hospedagem",c:"mt",id:"gl",l:"Cabana em Island Park (Airbnb)",n:"nossa parte: 5 de 9 pessoas, ~R$ 14,4 mil (total de R$ 26 mil pelas 4 noites)",p:2626,q:1},
     {g:"Transporte",c:"sky",id:"intl",l:"Voo Brasil → MSP + JAC → Brasil",n:"multidestino, por pessoa (estimativa out/2026)",p:1500,q:4},
     {g:"Transporte",c:"sky",id:"fl",l:"Voo MSP → JAC",n:"só ida, por pessoa",p:250,q:5},
@@ -1698,11 +1932,11 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
 
   /* ================= Sources ================= */
   const SRC = [
-    ["Under Canvas West Yellowstone","https://www.undercanvas.com/camps/west-yellowstone/"],["Destination Yellowstone: onde comer em West Yellowstone","https://destinationyellowstone.com/taste-west-yellowstone/"],["Grizzly & Wolf Discovery Center","https://www.grizzlydiscoveryctr.org/"],["Yellowstone Dreamin' Retreat","https://yellowstonedreaminretreat.com/"],["Visit Gardiner: Yellowstone Dreamin' Camp","https://www.visitgardinermt.com/?p=8238"],["CamplinQ: Yellowstone Dreamin Camp","https://camplinq.com/camps/yellowstone-dreamin-camp"],
+    ["Destination Yellowstone: onde comer em West Yellowstone","https://destinationyellowstone.com/taste-west-yellowstone/"],["Grizzly & Wolf Discovery Center","https://www.grizzlydiscoveryctr.org/"],
     ["Current Results: temperaturas de junho em Wyoming","https://www.currentresults.com/Weather/Wyoming/temperature-june.php"],["Current Results: temperaturas de junho em Minnesota","https://www.currentresults.com/Weather/Minnesota/temperature-june.php"],["Current Results: temperaturas de junho em Montana","https://www.currentresults.com/Weather/Montana/temperature-june.php"],["Weather on This Day: Yellowstone em 3 de junho","https://weatheronthisday.com/parks/yellowstone/6/3"],
     ["Visit Fergus Falls: onde comer","https://visitfergusfalls.com/dining"],["Town Square Inns: bares de Jackson","https://www.townsquareinns.com/blog/bars-and-nightlife/"],["Town Square Inns: restaurantes de Jackson","https://www.townsquareinns.com/blog/must-eat-foods/"],["TravelAwaits: Jackson barato","https://www.travelawaits.com/2774599/best-jackson-hole-restaurants-on-a-budget/"],["Frommer's: restaurantes em Grand Teton","https://www.frommers.com/destinations/grand-teton-national-park/restaurants/"],["Yellowstone National Park Lodges: restaurantes","https://www.yellowstonenationalparklodges.com/dining/"],["Chico Hot Springs: piscinas","https://www.chicohotsprings.com/soak"],["Montana Living: Paradise Valley","https://www.montanaliving.com/blogs/taste-of-montana/112849925-dining-in-paradise-great-food-in-the-paradise-valley"],
     ["Xanterra: atividades de verão em Yellowstone","https://cresmanual.xanterra.com/yellowstone-national-park/summer-activities-3/"],["NPS: barco de Jenny Lake","https://www.nps.gov/places/jenny-lake-west-shore-boat-dock.htm"],["Jenny Lake Boating: preços e horários 2026","https://jennylakeboating.com/boat-trips/shuttle-service/"],["Signal Mountain Lodge: flutuação","https://www.signalmountainlodge.com/things-to-do/scenic-float-trips/"],["Jackson Hole Traveler: Snow King","https://www.jacksonholetraveler.com/article/summer-snow-king-mountain"],["Jackson Hole Mountain Resort: Aerial Tram","https://www.jacksonhole.com/summer-tram-rates.html"],["Town Square Inns: rodeio","https://www.townsquareinns.com/blog/jackson-hole-rodeo/"],
-    ["Under Canvas West Yellowstone: ficha 2026","https://www.undercanvas.com/wp-content/uploads/2026/04/Under-Canvas-Fact-Sheet-2026-West-Yellowstone.docx.pdf"],["Yellowstone National Park Lodges: datas 2027","https://www.yellowstonenationalparklodges.com/stay/plan/opening-and-closing-dates/"],["Yellowstone Tourism: os 9 hotéis do parque","https://www.yellowstonetourism.org/lodging-in-yellowstone-national-park/"],["Starlight Retreat: tendas e preços","https://starlightretreat.com/"],["Up & Away: glampings em Yellowstone","https://upandawaymag.com/best-glamping-yellowstone/"],["Booking: glampings perto de Yellowstone","https://www.booking.com/glamping/region/us/yellowstone-national-park.html"],["Kayak: The Hostel","https://www.kayak.com/Teton-Village-Hotels-The-Hostel.321576.ksp"],["FlightsFrom: MSP → JAC","https://www.flightsfrom.com/MSP-JAC"],
+    ["Yellowstone National Park Lodges: datas 2027","https://www.yellowstonenationalparklodges.com/stay/plan/opening-and-closing-dates/"],["Yellowstone Tourism: os 9 hotéis do parque","https://www.yellowstonetourism.org/lodging-in-yellowstone-national-park/"],["Kayak: The Hostel","https://www.kayak.com/Teton-Village-Hotels-The-Hostel.321576.ksp"],["FlightsFrom: MSP → JAC","https://www.flightsfrom.com/MSP-JAC"],
     ["Buckrail: taxa de US$ 100 para não residentes","https://buckrail.com/new-yellowstone-grand-teton-fee-structure-charges-100-per-nonresident/"],["ABC17/Stacker: detalhes da taxa","https://abc17news.com/stacker-travel/2026/01/30/100-national-park-fee-what-visitors-need-to-know/"]
   ];
   $("#sources").innerHTML = SRC.map(s => '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>').join("");
@@ -1744,6 +1978,20 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
   addEventListener("resize", () => { moveInd(false); tabArrows(); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveInd(true); tabArrows(); });
   $$(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+  /* side drawer (mobile) */
+  (function(){
+    const ICONS={panorama:"🏔️",roteiro:"🗺️",hospedagem:"🛏️",passeios:"🦬",restaurantes:"🍔",reservas:"✅",orcamento:"💵",infos:"🧭"};
+    const nav=$("#drawerNav"), dr=$("#drawer"), btn=$("#menuBtn");
+    const label=b=>Array.from(b.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
+    const build=()=>{ nav.innerHTML=$$(".tabs button").map((b,i)=>{ const bd=b.querySelector(".badge"); const n=bd&&!bd.hidden?bd.textContent:""; return '<button type="button" data-go="'+b.dataset.tab+'" style="'+(b.getAttribute("style")||"")+';transition-delay:'+(i*35)+'ms"'+(b.getAttribute("aria-selected")==="true"?' aria-current="page"':'')+'><span class="ic">'+(ICONS[b.dataset.tab]||"•")+'</span>'+esc(label(b))+(n?'<span class="bd">'+esc(n)+'</span>':'')+'</button>'; }).join(""); };
+    const open=()=>{ build(); document.body.classList.add("menu-open"); dr.removeAttribute("inert"); dr.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); setTimeout(()=>{ const f=nav.querySelector("[aria-current]")||nav.querySelector("button"); if(f) f.focus({preventScroll:true}); },60); };
+    const close=()=>{ document.body.classList.remove("menu-open"); dr.setAttribute("inert",""); dr.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); };
+    btn.addEventListener("click", open); $("#drawerX").addEventListener("click", ()=>{ close(); btn.focus(); }); $("#drawerBg").addEventListener("click", close);
+    document.addEventListener("keydown", e=>{ if(e.key==="Escape" && document.body.classList.contains("menu-open")){ close(); btn.focus(); } });
+    nav.addEventListener("click", e=>{ const g=e.target.closest("[data-go]"); if(!g) return; const t=$('.tabs button[data-tab="'+g.dataset.go+'"]'); close(); if(t) t.click(); window.scrollTo({top:0,behavior:"smooth"}); });
+    let sx=null; dr.addEventListener("touchstart", e=>{ sx=e.touches[0].clientX; }, {passive:true}); dr.addEventListener("touchend", e=>{ if(sx!==null && sx-e.changedTouches[0].clientX>60) close(); sx=null; }, {passive:true});
+  })();
   function setSync(on, text){ $$("#sync, #sync2").forEach(s => { s.classList.toggle("on", on); s.lastElementChild.textContent = text; }); }
   function handleWriteErr(err){
     if(err && err.code==="invalid_argument"){ canWrite=false; setSync(true,"Você pode ver tudo, mas não alterar as marcações."); renderAll(); }
