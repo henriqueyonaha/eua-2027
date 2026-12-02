@@ -1416,8 +1416,8 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
 
   /* ================= Data: stays ================= */
   const STAYS = [
-    {k:"ff",c:"mn",t:"Fergus Falls",dates:"25 a 30/05 · 6 noites",opts:[
-      {id:"americinn",tag:"rec",tl:"Escolha da família: melhor nota",n:"AmericInn by Wyndham Fergus Falls",tp:"Hotel de rede, 526 Western Ave",price:"~US$ 136–199",ps:"média por quarto/noite sem taxas (Tripadvisor, out/2026)",cap:"Suítes e quartos família; para 5, suíte com 2 queens + 1 quarto",bk:"Agora, com cancelamento grátis",pro:["Nº 1 de Fergus Falls no Tripadvisor: 4,4/5 em 439 avaliações","Café da manhã quente incluído","Piscina coberta e banheira quente"],con:["Mais caro que os outros de rede","Perto da rodovia, do outro lado da cidade: ver a rota até a Hillcrest"],links:[["Rota até a Hillcrest","https://www.google.com/maps/dir/?api=1&origin=AmericInn%2C%20526%20Western%20Ave%2C%20Fergus%20Falls%2C%20MN&destination=610%20Hillcrest%20Dr%2C%20Fergus%20Falls%2C%20MN%2056537"],["Ver no Tripadvisor","https://www.tripadvisor.com/Hotel_Review-g43066-d235294-Reviews-AmericInn_by_Wyndham_Fergus_Falls-Fergus_Falls_Minnesota.html"]]},
+    {k:"ff",c:"mn",t:"Fergus Falls",booked:true,dates:"25 a 30/05 · 6 noites",opts:[
+      {id:"americinn",tag:"rec",tl:"✓ Reservado: melhor nota",n:"AmericInn by Wyndham Fergus Falls",tp:"Hotel de rede, 526 Western Ave",price:"~US$ 136–199",ps:"média por quarto/noite sem taxas (Tripadvisor, out/2026)",cap:"Suítes e quartos família; para 5, suíte com 2 queens + 1 quarto",bk:"Reservado ✓ · número de quartos e valor A CONFIRMAR",pro:["Nº 1 de Fergus Falls no Tripadvisor: 4,4/5 em 439 avaliações","Café da manhã quente incluído","Piscina coberta e banheira quente"],con:["Mais caro que os outros de rede","Perto da rodovia, do outro lado da cidade: ver a rota até a Hillcrest"],links:[["Rota até a Hillcrest","https://www.google.com/maps/dir/?api=1&origin=AmericInn%2C%20526%20Western%20Ave%2C%20Fergus%20Falls%2C%20MN&destination=610%20Hillcrest%20Dr%2C%20Fergus%20Falls%2C%20MN%2056537"],["Ver no Tripadvisor","https://www.tripadvisor.com/Hotel_Review-g43066-d235294-Reviews-AmericInn_by_Wyndham_Fergus_Falls-Fergus_Falls_Minnesota.html"]]},
     ]},
     {k:"jh",c:"jh",t:"Hotel em Jackson",booked:true,dates:"31/05 a 02/06 + 07/06 · 4 noites",opts:[
       {id:"fortyniner",tag:"rec",tl:"✓ Reservado: no centro",n:"49'er Inn & Suites",tp:"Hotel, 330 W Pearl St, ~400 m da praça",price:"a partir de ~US$ 275",ps:"referência por noite (Kayak, out/2026); junho A CONFIRMAR",cap:"Suítes com cozinha compacta",bk:"Reservado ✓ · 31/05 a 03/06 e 07 a 08/06 · número de quartos e valor A CONFIRMAR",pro:["Nota 8,2/10 em 2.183 avaliações","A pé da praça e dos restaurantes","Banheira quente"],con:["Quartos mais antigos"],links:[["Ver no Kayak","https://www.kayak.com/Jackson-Hole-Valley-Hotels.f2002593.dr.html"],["Mapa","https://www.google.com/maps/search/?api=1&query=49%27er%20Inn%20%26%20Suites%2C%20330%20W%20Pearl%20St%2C%20Jackson%2C%20WY"],["Ver fotos",gimg("49'er Inn & Suites Jackson WY")]]},
@@ -1615,7 +1615,7 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     {id:"glamping",w:"now",wl:"Feito",done:true,t:"Cabana Bison Creek Lodge reservada no Airbnb (03 a 07/06, 4 noites)",d:"Reservado ✓ para 9 adultos. Check-in 03/06 a partir das 16h, checkout 07/06 até 11h."},
     {id:"horse",w:"soon",wl:"Em breve",t:"Reservar o passeio a cavalo no Jackson Lake Lodge (01/06, tarde)",d:"Por telefone (+1 307-543-2811) ou e-mail gtlcreservations@vailresorts.com. Passar altura, peso, idade e experiência de cada um. Saídas de até 6: pedir duas seguidas."},
     {id:"hotel-jac",w:"now",wl:"Feito",done:true,t:"Hotel de Jackson reservado: 49'er Inn & Suites (31/05 a 03/06 e 07 a 08/06)",d:"Reservado ✓ no centro, 330 W Pearl St, ~400 m da praça. Conferir número de quartos e valor."},
-    {id:"hotel-ff",w:"now",wl:"Agora",t:"Reservar hospedagem em Fergus Falls (25 a 31/05)",d:"Fim de semana de formatura lota. Preferir cancelamento grátis."},
+    {id:"hotel-ff",w:"now",wl:"Feito",done:true,t:"Hotel de Fergus Falls reservado: AmericInn by Wyndham",d:"Reservado ✓ na 526 Western Ave. Conferir número de quartos e valor."},
     {id:"vistos",w:"now",wl:"Agora",t:"Conferir vistos americanos de todos",d:"Precisam estar válidos até junho/2027."},
     {id:"horarios-escola",w:"now",wl:"Agora",t:"Pedir à Hillcrest os horários do jantar dos pais e da formatura",d:"Fecha os dias 27 e 30/05."},
     {id:"ideias",w:"soon",wl:"Até nov/2026",t:"Decidir as ideias de passeio",d:"Rodeio, flutuação, coaster, bondinho, Hayden Valley."},
@@ -1647,7 +1647,7 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
 
   /* ================= Orçamento ================= */
   const BUD0 = [
-    {g:"Hospedagem",c:"mt",id:"ff",l:"Fergus Falls",n:"AmericInn, por noite (estimativa)",p:170,q:6},
+    {g:"Hospedagem",c:"mt",id:"ff",l:"Fergus Falls",n:"AmericInn by Wyndham, reservado ✓; por noite, valor A CONFIRMAR",p:170,q:6},
     {g:"Hospedagem",c:"mt",id:"jh",l:"Hotel em Jackson (49'er Inn & Suites)",n:"reservado ✓; por noite, valor A CONFIRMAR",p:340,q:4},
     {g:"Hospedagem",c:"mt",id:"gl",l:"Cabana em Island Park (Airbnb)",n:"nossa parte: 5 de 9 pessoas, ~R$ 14,4 mil (total de R$ 26 mil pelas 4 noites)",p:2626,q:1},
     {g:"Transporte",c:"sky",id:"intl",l:"Voo Brasil → MSP + JAC → Brasil",n:"multidestino, por pessoa (estimativa out/2026)",p:1500,q:4},
@@ -1657,7 +1657,7 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     {g:"Transporte",c:"sky",id:"gas",l:"Combustível",n:"total estimado, ~2.000 km com SUV grande",p:350,q:1},
     {g:"Alimentação",c:"jh",id:"food",l:"Alimentação",n:"US$ 45 por pessoa/dia × 5 pessoas; quantidade = dias",p:225,q:14}
   ];
-  let bud = store.get("rw-bud19", null);
+  let bud = store.get("rw-bud20", null);
   if(!Array.isArray(bud) || bud.length!==BUD0.length) bud = BUD0.map(b => ({p:b.p,q:b.q}));
   let feeMode = store.get("rw-fee","pass"), fx = store.get("rw-fx", 5.5);
   $("#fx").value = fx;
@@ -1690,11 +1690,11 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     $("#tBrl").textContent = "R$ " + Math.round(t*(+fx||0)).toLocaleString("pt-BR");
     $("#feePass").setAttribute("aria-pressed", String(feeMode==="pass")); $("#feeSur").setAttribute("aria-pressed", String(feeMode!=="pass"));
   }
-  $("#brows").addEventListener("input", e => { const i = e.target.dataset.i; if(i===undefined) return; bud[i][e.target.dataset.k] = e.target.value===""?0:+e.target.value; store.set("rw-bud19", bud); calc(); });
+  $("#brows").addEventListener("input", e => { const i = e.target.dataset.i; if(i===undefined) return; bud[i][e.target.dataset.k] = e.target.value===""?0:+e.target.value; store.set("rw-bud20", bud); calc(); });
   $("#fx").addEventListener("input", e => { fx = +e.target.value; store.set("rw-fx", fx); calc(); });
   $("#feePass").addEventListener("click", () => { feeMode="pass"; store.set("rw-fee",feeMode); calc(); });
   $("#feeSur").addEventListener("click", () => { feeMode="sur"; store.set("rw-fee",feeMode); calc(); });
-  $("#resetBudget").addEventListener("click", () => { bud = BUD0.map(b => ({p:b.p,q:b.q})); fx=5.5; $("#fx").value=fx; store.set("rw-bud19",bud); store.set("rw-fx",fx); renderBudRows(); calc(); });
+  $("#resetBudget").addEventListener("click", () => { bud = BUD0.map(b => ({p:b.p,q:b.q})); fx=5.5; $("#fx").value=fx; store.set("rw-bud20",bud); store.set("rw-fx",fx); renderBudRows(); calc(); });
 
   /* ================= Sources ================= */
   const SRC = [
