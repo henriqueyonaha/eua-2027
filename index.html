@@ -1621,7 +1621,7 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     {id:"ideias",w:"soon",wl:"Até nov/2026",t:"Decidir as ideias de passeio",d:"Rodeio, flutuação, coaster, bondinho, Hayden Valley."},
     {id:"passagens",w:"soon",wl:"Até jan/2027",t:"Comprar passagens: Brasil → Minneapolis e Jackson → Brasil (08/06)",d:"Comparar as opções A, B e C da aba Infos."},
     {id:"voo-jac",w:"soon",wl:"Até jan/2027",t:"Comprar voo Minneapolis → Jackson (31/05)",d:"Delta direto, ~2h30. É Memorial Day: comprar cedo."},
-    {id:"carros",w:"later",wl:"Até mar/2027",t:"Reservar os carros: Expedition Max em MSP (26 a 31/05) e na Budget em Jackson (31/05 a 08/06)",d:"MSP: Premium SUV (Ford Expedition Max ou similar), retira 26/05 10h30 e devolve 31/05 17h, US$ 826,56 a pagar na retirada, já com seguro de terceiros, proteção do carro, motorista adicional, todas as taxas e quilometragem livre; cobra taxa se não comparecer. Jackson: Budget Premium SUV (Ford Expedition Max ou similar), Pay Later US$ 887,99 (US$ 111/dia × 8), retira 31/05 20h e devolve 08/06 11h, em budget.com; conferir no fim da reserva quanto somam impostos e taxas, e se quer o seguro de terceiros (SLI, ~US$ 15 a 20 por dia). Na Budget o cônjuge dirige grátis; o seguro do carro pode ser o do cartão Black/Infinite. Colocar o número do voo nas duas. Na retirada, pedir banco inteiriço na 2ª fileira (8 lugares) para a 3ª ficar livre para as malas."},
+    {id:"carros",w:"later",wl:"Até mar/2027",t:"Reservar os carros: Expedition Max em MSP (26 a 31/05) e na Budget em Jackson (31/05 a 08/06)",d:"MSP: Premium SUV (Ford Expedition Max ou similar), retira 26/05 10h30 e devolve 31/05 17h, US$ 826,56 a pagar na retirada, já com seguro de terceiros, proteção do carro, motorista adicional, todas as taxas e quilometragem livre; cobra taxa se não comparecer. Jackson: Budget Premium SUV (Ford Expedition Max ou similar), retira 31/05 20h e devolve 08/06 11h, em budget.com; Pay Now ~US$ 1.000 com impostos e taxas (pago na reserva: conferir a regra de cancelamento). Não inclui seguro de terceiros: vale contratar o SLI (~US$ 15 a 20 por dia). Na Budget o cônjuge dirige grátis; o seguro do carro pode ser o do cartão Black/Infinite. Colocar o número do voo nas duas. Na retirada, pedir banco inteiriço na 2ª fileira (8 lugares) para a 3ª ficar livre para as malas."},
     {id:"chico-jantar",w:"later",wl:"Até mai/2027",t:"Reservar o jantar comemorativo em Fergus Falls (30/05)",d:"E o jantar de despedida em Jackson (07/06)."},
     {id:"passeios-res",w:"later",wl:"Até abr/2027",t:"Comprar os passeios pagos escolhidos",d:"Flutuação tem vagas limitadas; rodeio e Snow King compram online."},
     {id:"passe",w:"later",wl:"Antes da viagem",t:"Comprar o passe anual para não residentes (US$ 250)",d:"Cobre todos no mesmo carro (NPS). Comprar online no Recreation.gov ou na primeira entrada, em Grand Teton."}
@@ -1653,11 +1653,11 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     {g:"Transporte",c:"sky",id:"intl",l:"Voo Brasil → MSP + JAC → Brasil",n:"multidestino, por pessoa (estimativa out/2026)",p:1500,q:4},
     {g:"Transporte",c:"sky",id:"fl",l:"Voo MSP → JAC",n:"só ida, por pessoa",p:250,q:5},
     {g:"Transporte",c:"sky",id:"c1",l:"Carro em Minneapolis",n:"Premium SUV, Ford Expedition Max ou similar, retira 26/05 10h30 e devolve 31/05 17h no aeroporto MSP; pagar na retirada US$ 826,56 (~R$ 4.587), já com seguro de terceiros, proteção do carro, motorista adicional, todas as taxas e quilometragem livre",p:826.56,q:1},
-    {g:"Transporte",c:"sky",id:"c2",l:"Carro em Jackson (Budget)",n:"Premium SUV, Ford Expedition Max ou similar, retira 31/05 20h e devolve 08/06 11h no aeroporto JAC; Pay Later US$ 887,99 (US$ 111/dia × 8, site da Budget); impostos e taxas do aeroporto A CONFIRMAR; sem seguros",p:887.99,q:1},
+    {g:"Transporte",c:"sky",id:"c2",l:"Carro em Jackson (Budget)",n:"Premium SUV, Ford Expedition Max ou similar, retira 31/05 20h e devolve 08/06 11h no aeroporto JAC; Pay Now ~US$ 1.000 com impostos e taxas, sem seguro de terceiros",p:1000,q:1},
     {g:"Transporte",c:"sky",id:"gas",l:"Combustível",n:"total estimado, ~2.000 km com SUV grande",p:350,q:1},
     {g:"Alimentação",c:"jh",id:"food",l:"Alimentação",n:"US$ 45 por pessoa/dia × 5 pessoas; quantidade = dias",p:225,q:14}
   ];
-  let bud = store.get("rw-bud18", null);
+  let bud = store.get("rw-bud19", null);
   if(!Array.isArray(bud) || bud.length!==BUD0.length) bud = BUD0.map(b => ({p:b.p,q:b.q}));
   let feeMode = store.get("rw-fee","pass"), fx = store.get("rw-fx", 5.5);
   $("#fx").value = fx;
@@ -1690,11 +1690,11 @@ tr.rec td:first-child{font-weight:700;color:var(--mn)}
     $("#tBrl").textContent = "R$ " + Math.round(t*(+fx||0)).toLocaleString("pt-BR");
     $("#feePass").setAttribute("aria-pressed", String(feeMode==="pass")); $("#feeSur").setAttribute("aria-pressed", String(feeMode!=="pass"));
   }
-  $("#brows").addEventListener("input", e => { const i = e.target.dataset.i; if(i===undefined) return; bud[i][e.target.dataset.k] = e.target.value===""?0:+e.target.value; store.set("rw-bud18", bud); calc(); });
+  $("#brows").addEventListener("input", e => { const i = e.target.dataset.i; if(i===undefined) return; bud[i][e.target.dataset.k] = e.target.value===""?0:+e.target.value; store.set("rw-bud19", bud); calc(); });
   $("#fx").addEventListener("input", e => { fx = +e.target.value; store.set("rw-fx", fx); calc(); });
   $("#feePass").addEventListener("click", () => { feeMode="pass"; store.set("rw-fee",feeMode); calc(); });
   $("#feeSur").addEventListener("click", () => { feeMode="sur"; store.set("rw-fee",feeMode); calc(); });
-  $("#resetBudget").addEventListener("click", () => { bud = BUD0.map(b => ({p:b.p,q:b.q})); fx=5.5; $("#fx").value=fx; store.set("rw-bud18",bud); store.set("rw-fx",fx); renderBudRows(); calc(); });
+  $("#resetBudget").addEventListener("click", () => { bud = BUD0.map(b => ({p:b.p,q:b.q})); fx=5.5; $("#fx").value=fx; store.set("rw-bud19",bud); store.set("rw-fx",fx); renderBudRows(); calc(); });
 
   /* ================= Sources ================= */
   const SRC = [
