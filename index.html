@@ -10,7 +10,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: national-park field guide. Sticky top bar with colored tabs; each region owns one color (lake green, rodeo rust, geyser ochre, valley violet). */
 :root{
@@ -463,88 +463,206 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 tr.rec td:first-child{font-weight:700;color:var(--mn)}
 .sources{display:grid;gap:6px;font-size:13.5px;padding-left:18px;margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* ---- Visual polish v2: softer surfaces, layered shadows, glassy top bar ---- */
-body{background:radial-gradient(1100px 520px at 8% -8%,var(--glow1),transparent 62%),radial-gradient(900px 480px at 100% 4%,var(--glow2),transparent 58%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* ==== Visual v3: "trail map" — bold type, app-style navigation, playful motion ==== */
+:root{--font-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--radius:18px;--ease-pop:cubic-bezier(.34,1.56,.64,1)}
+body{font-size:15px;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23888' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M-20 120c60-40 120-50 180-20s130 50 200 10 120-40 180 0'/%3E%3Cpath d='M-20 150c60-35 120-45 180-15s130 45 200 5 120-35 180 5'/%3E%3Cpath d='M-20 300c80-30 140-10 200 25s120 30 190-10 110-30 170 0'/%3E%3Cpath d='M-20 335c80-25 140-5 200 30s120 25 190-15 110-25 170 5'/%3E%3Cpath d='M-20 370c80-20 140 0 200 35s120 20 190-20 110-20 170 10'/%3E%3Cellipse cx='380' cy='210' rx='60' ry='34'/%3E%3Cellipse cx='380' cy='210' rx='34' ry='18'/%3E%3Cellipse cx='110' cy='460' rx='50' ry='26'/%3E%3C/g%3E%3C/svg%3E"),
+   radial-gradient(1100px 520px at 8% -8%,var(--glow1),transparent 62%),radial-gradient(900px 480px at 100% 4%,var(--glow2),transparent 58%),var(--bg);
+  background-attachment:fixed}
 ::selection{background:var(--ys-soft);color:var(--ink)}
-.topbar{background:var(--topbar);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(0,0,0,.35)}
-.topbar::after{height:3px;background:linear-gradient(90deg,var(--sky),var(--mn) 22%,var(--jh) 48%,var(--ys) 72%,var(--mt));opacity:.9}
+h1,h2,h3,h4{letter-spacing:-.022em;font-weight:700}
+.eyebrow{letter-spacing:.14em}
+
+/* ---- top bar: floating glass + pill tabs with icons ---- */
+.topbar{background:var(--topbar);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:0;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 80%,transparent)}
+.topbar::after{display:none}
+.topbar .wrap{min-height:64px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.03em;gap:10px}
+.brand svg{width:38px;height:23px;transition:transform .5s var(--ease-pop)}
+.brand:hover svg{transform:translateX(4px) rotate(-6deg)}
+.brand span{background:linear-gradient(90deg,var(--jh),var(--ys) 55%,var(--mn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{gap:4px;padding:10px 2px;align-items:center}
+.tabind{display:none}
+.tabs button{border:0;border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--muted);gap:7px;transition:background-color .2s,color .2s,transform .25s var(--ease-pop),box-shadow .2s}
+.tabs button i{display:none}
+.tabs button::before{font-size:15px;line-height:1;transition:transform .35s var(--ease-pop)}
+.tabs [data-tab="panorama"]::before{content:"🏔️"}
+.tabs [data-tab="roteiro"]::before{content:"🗺️"}
+.tabs [data-tab="hospedagem"]::before{content:"🛏️"}
+.tabs [data-tab="passeios"]::before{content:"🦬"}
+.tabs [data-tab="restaurantes"]::before{content:"🍔"}
+.tabs [data-tab="reservas"]::before{content:"✅"}
+.tabs [data-tab="orcamento"]::before{content:"💵"}
+.tabs [data-tab="infos"]::before{content:"🧭"}
+.tabs button[aria-selected="true"]{background:var(--tc,var(--sky));color:var(--surface);box-shadow:0 6px 16px -8px var(--tc,var(--sky))}
+.tabs button[aria-selected="true"]::before{transform:scale(1.15) rotate(-8deg)}
+@media (hover:hover){.tabs button:hover{background:color-mix(in srgb,var(--tc,var(--sky)) 14%,transparent);color:var(--ink)}.tabs button[aria-selected="true"]:hover{background:var(--tc);color:var(--surface)}.tabs button:hover::before{transform:scale(1.25) rotate(-10deg)}}
+.tabs button:active{transform:scale(.94)}
+.badge{background:var(--surface);color:var(--alert);font-weight:700;box-shadow:0 0 0 1.5px var(--alert)}
+.tabs button:not([aria-selected="true"]) .badge{background:var(--alert);color:#fff;box-shadow:none;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:translateY(-3px)}90%{transform:none}95%{transform:translateY(-1.5px)}}
 .tabarrow.l{background:linear-gradient(90deg,var(--surface) 55%,transparent)}
-.tabs button{border-radius:10px 10px 0 0;letter-spacing:.005em}
-.tabind{height:3px;border-radius:3px}
-@media (hover:hover){.tabs button:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}}
-.themebtn{box-shadow:var(--shadow-sm)}
-.brand{letter-spacing:-.005em}
+.themebtn{width:42px;height:42px;box-shadow:var(--shadow-sm);border-color:color-mix(in srgb,var(--line) 80%,transparent)}
 
-/* cards: lighter borders + soft depth */
-.day,.opt,.pcard,.rcard,.task,.box,.wxf,.wxb,.brows,.mapcard,.tablewrap,.hlist li,.hdays details,.pnav a,.who span,.pempty,.zoomctl{border-color:color-mix(in srgb,var(--line) 80%,transparent);box-shadow:var(--shadow-sm)}
-@media (hover:hover){
-  .pcard:hover,.rcard:hover,.wx:hover,.opt:hover,.phase:hover .front{box-shadow:var(--shadow)}
-  .day:hover,.task:hover{box-shadow:var(--shadow)}
-  .pnav a:hover{box-shadow:var(--shadow)}
+@media (min-width:761px) and (max-width:1400px){.brand span{display:none}}
+/* ---- mobile: bottom dock navigation, thumb-friendly ---- */
+@media (max-width:760px){
+  .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
+  .topbar .wrap{min-height:56px;justify-content:space-between}
+  .brand span{display:inline!important;font-size:19px}
+  .tabslider{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--topbar);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:24px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08);overflow:hidden}
+  .tabs{padding:6px;gap:2px}
+  .tabs button{flex-direction:column;justify-content:flex-start;gap:3px;padding:7px 4px 6px;font-size:10.5px;line-height:1.15;border-radius:18px;flex:0 0 74px;width:74px;white-space:normal;text-align:center}
+  .tabs button::before{font-size:20px}
+  .tabs button .badge{position:absolute;margin:-4px 0 0 22px;min-width:16px;line-height:16px;font-size:10px}
+  .tabs button{position:relative}
+  .tabarrow{width:30px;font-size:18px}
+  .tabarrow.l{background:linear-gradient(90deg,var(--surface) 40%,transparent);border-radius:24px 0 0 24px}
+  .tabarrow.r{background:linear-gradient(270deg,var(--surface) 40%,transparent);border-radius:0 24px 24px 0}
+  main .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 }
-.opt.chosen{box-shadow:0 0 0 1.5px var(--c),var(--shadow)}
 
-/* hero */
-.hero{border:0;box-shadow:var(--shadow)}
-.hero h1{letter-spacing:-.018em}
-.stats{background:color-mix(in srgb,var(--line) 70%,transparent)}
-.stats>div{border-top-width:3px}
-.stats .v{font-size:30px;letter-spacing:-.01em}
-.cd span{border-radius:7px;padding:2px 7px}
+/* ---- section heads: editorial ---- */
+.panel-head{border-left:0;padding:0 0 0 0;gap:8px;position:relative}
+.panel-head::before{content:"";width:56px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--ys)),color-mix(in srgb,var(--c,var(--ys)) 25%,transparent));margin-bottom:6px}
+.panel-head h2{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.panel-head p{font-size:16px;line-height:1.6}
+#roteiro .panel-head{--c:var(--mn)} #hospedagem .panel-head{--c:var(--mt)} #passeios .panel-head{--c:var(--ys)} #restaurantes .panel-head{--c:var(--jh)} #reservas .panel-head{--c:var(--alert)} #orcamento .panel-head{--c:var(--mt)} #infos .panel-head{--c:var(--sky)}
+h3.sec{font-size:26px;font-weight:800;letter-spacing:-.03em}
+h3.sec::before{content:"";width:26px;height:6px;border-radius:6px;align-self:center;background:linear-gradient(90deg,var(--jh),var(--ys))}
 
-/* section heads */
-.panel-head{border-left:0;padding-left:18px;position:relative}
-.panel-head::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:5px;background:linear-gradient(180deg,var(--c,var(--ys)),color-mix(in srgb,var(--c,var(--ys)) 35%,transparent))}
-.panel-head h2{letter-spacing:-.012em}
+/* ---- surfaces ---- */
+.day,.opt,.pcard,.rcard,.task,.box,.wxf,.wxb,.brows,.mapcard,.tablewrap,.hlist li,.hdays details,.pnav a,.pempty,.zoomctl{border-color:color-mix(in srgb,var(--line) 75%,transparent);box-shadow:var(--shadow-sm)}
+.phase,.phase .face,.pcard,.rcard,.wx,.opt,.day,.task,.leg,.pnav a,.mapcard,.stats>div,.box,.hlist li{transition:transform .35s var(--ease-pop),box-shadow .25s,border-color .25s,background-color .25s}
+@media (hover:hover){
+  .pcard:hover,.rcard:hover,.wx:hover,.opt:hover,.box:hover,.hlist li:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:var(--shadow)}
+  .phase:hover{transform:translateY(-5px) rotate(.4deg)}
+  .phase:hover .front{box-shadow:var(--shadow)}
+  .day:hover,.task:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .pnav a:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+}
 
-/* phases */
-.phase .face{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 14%,transparent)}
-.phase .back{box-shadow:inset 0 0 0 2px var(--cs),var(--shadow-sm)}
+/* ---- hero: postcard ---- */
+.hero{border:0;border-radius:28px;box-shadow:var(--shadow)}
+.hero .in{padding:34px 30px 0}
+.hero h1{font-size:clamp(34px,6.4vw,72px);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:16ch}
+.hero p{font-size:16px}
+.hero .eyebrow{display:inline-flex;border-radius:14px!important;align-self:start;justify-self:start;background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px}
+.stats{gap:0;background:transparent;border-top:0;padding:14px;gap:12px;background:linear-gradient(180deg,var(--mtn3),color-mix(in srgb,var(--mtn3) 80%,#000))}
+.stats>div{border:0;border-radius:16px;background:var(--surface);padding:14px 16px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.stats>div::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--cs);opacity:.9}
+.stats>div>*{position:relative;z-index:1}
+.stats .v{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stats .k{font-size:12.5px;margin-top:4px}
+@media (hover:hover){.stats>div:hover{transform:translateY(-3px) rotate(-1deg);background:var(--surface)}}
+.cd span{border-radius:8px;padding:2px 7px}
+@media (max-width:620px){.hero{border-radius:22px}.hero .in{padding:24px 18px 0}.stats{padding:10px;gap:8px}.stats .v{font-size:32px}}
 
-/* days */
-.day .date{background:linear-gradient(180deg,var(--cs),color-mix(in srgb,var(--cs) 55%,var(--surface)))}
-.day .date .d{letter-spacing:-.02em}
-.act{border-left-width:3px;border-radius:0}
-.drive{border-radius:6px}
+/* ---- phases: ticket stubs ---- */
+.phase .face{border-radius:20px;padding:18px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 16%,transparent)}
+.phase .front{background:linear-gradient(150deg,var(--cs),color-mix(in srgb,var(--cs) 45%,var(--surface)))}
+.phase .front::after{content:"";position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.phase .face{position:relative}
+.phase .n{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.phase .pflip{border-radius:999px}
 
-/* lodging */
-.stay-head{background:linear-gradient(100deg,var(--cs),color-mix(in srgb,var(--cs) 40%,transparent))}
-.choose{border-radius:10px;transition:background-color .18s,color .18s,border-color .18s}
+/* ---- route filter as trail ---- */
+.stop .dot{width:22px;height:22px;transition:transform .35s var(--ease-pop),background-color .2s}
+.stop:hover .dot{transform:scale(1.2)}
+.stop[aria-pressed="true"] .dot{transform:scale(1.25);box-shadow:0 0 0 5px color-mix(in srgb,var(--c,var(--ink)) 20%,transparent)}
+.stop[aria-pressed="true"] .nm{color:var(--c,var(--ink))}
 
-/* passeios / restaurantes */
-.pcard{border-top-width:3px}
-.rcard{border-left-width:4px}
-.pseg{border-radius:12px}
-.pseg button{border-radius:9px}
+/* ---- days: bold date tabs ---- */
+.day{border-radius:20px}
+.day .date{background:var(--c);color:var(--surface);position:relative}
+.day .date::after{content:"";position:absolute;right:-1px;top:12px;bottom:12px;border-right:2px dashed color-mix(in srgb,var(--surface) 55%,transparent)}
+.day .date .d{font-size:36px;font-weight:800;letter-spacing:-.04em}
+.day .date .wd,.day .date .m{opacity:.92}
+.day h4{font-size:20px;font-weight:700}
+.act{border-left:0;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--line) 32%,transparent)}
+.act.key{background:var(--cs);box-shadow:inset 3px 0 0 var(--c)}
+.act.key small{color:var(--c)}
+.drive{border-radius:8px;padding:2px 8px}
+@media (max-width:560px){.day .date .d{font-size:28px}}
+
+/* ---- lodging: banner + stamp ---- */
+.stay-head{background:var(--c);color:var(--surface);border-radius:20px;padding:16px 20px;position:relative;overflow:hidden}
+.stay-head::after{content:"";position:absolute;right:-30px;bottom:-60px;width:180px;height:140px;background:color-mix(in srgb,var(--surface) 14%,transparent);clip-path:polygon(0 100%,30% 35%,45% 55%,65% 10%,100% 100%)}
+.stay-head h3,.stay-head .nights{color:var(--surface);position:relative;z-index:1}
+.stay-head h3{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.stay-head .pill.rec{background:var(--surface);color:var(--c)}
+.opt{border-radius:20px;padding:20px}
+.opt.chosen{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--shadow);position:relative}
+.opt.chosen::after{content:"✓";position:absolute;top:-12px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--c);color:var(--surface);display:grid;place-items:center;font-weight:800;font-size:18px;transform:rotate(12deg);box-shadow:0 6px 14px -6px var(--c);animation:stamp .6s var(--ease-pop) both}
+@keyframes stamp{from{transform:scale(2.2) rotate(-20deg);opacity:0}to{transform:rotate(12deg);opacity:1}}
+.opt .price{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.choose{border-radius:999px;padding:10px 14px;transition:transform .3s var(--ease-pop),background-color .2s,color .2s}
+.choose:active{transform:scale(.95)}
+
+/* ---- passeios / restaurantes ---- */
+.pnav a{border-radius:18px}
+.pnav .ic,.psec-h .ic{border-radius:14px;transition:transform .4s var(--ease-pop)}
+.pnav a:hover .ic{transform:rotate(-10deg) scale(1.1)}
+.psec-h{border-bottom:0;padding-bottom:0}
+.psec-h h3{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.pcard{border-radius:20px;border-top:0}
+.pimg .pdate{font-weight:800}
+.pbody h4{font-size:19px}
+.pprice .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.rcard{border-radius:20px;border-left:0;position:relative;overflow:hidden;padding-left:22px}
+.rcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.rcard h4{font-size:18px}
+.pseg{border-radius:999px;padding:4px}
+.pseg button{border-radius:999px;padding:7px 14px}
 .pseg button[aria-pressed="true"]{box-shadow:var(--shadow-sm)}
-.chipbtn{box-shadow:var(--shadow-sm)}
-.chipbtn[aria-pressed="true"]{box-shadow:0 4px 12px -6px var(--c,var(--ink))}
+.chipbtn{box-shadow:var(--shadow-sm);transition:transform .3s var(--ease-pop),background-color .2s,color .2s}
+.chipbtn[aria-pressed="true"]{box-shadow:0 6px 14px -8px var(--c,var(--ink))}
+.fav{transition:transform .35s var(--ease-pop)}
+.fav[aria-pressed="true"]{transform:scale(1.06)}
+.want input,.task input{transition:transform .35s var(--ease-pop)}
+.want input:checked,.task input:checked{transform:scale(1.15)}
 
-/* checklist */
-.progress{height:8px;border-radius:8px;background:color-mix(in srgb,var(--line) 80%,transparent)}
-.progress span{border-radius:8px;background:linear-gradient(90deg,var(--mn),var(--sky),var(--mt))}
+/* ---- checklist ---- */
+.progress{height:14px;border-radius:14px;background:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.progress span{border-radius:14px;background:linear-gradient(90deg,var(--mn),var(--sky),var(--mt));background-size:200% 100%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.task{border-radius:16px}
+.task.done{background:color-mix(in srgb,var(--mn-soft) 55%,var(--surface))}
+.task.done label b{text-decoration-color:var(--mn);text-decoration-thickness:2px}
+.when{border-radius:999px;padding:3px 10px}
 
-/* budget summary: deep dusk gradient, legible in both themes */
-.summary{background:radial-gradient(120% 90% at 100% 0%,rgba(255,196,120,.28),transparent 55%),linear-gradient(150deg,#3a3486 0%,#7a3b6e 55%,#c2542f 100%);box-shadow:0 18px 40px -18px rgba(58,52,134,.65)}
-.brow input{border-radius:8px}
-.bgroup{letter-spacing:.11em}
+/* ---- budget ---- */
+.brows{border-radius:20px}
+.bgroup{letter-spacing:.12em;font-size:11.5px}
+.brow input{border-radius:10px}
+.summary{border-radius:24px;padding:22px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,196,120,.32),transparent 55%),linear-gradient(150deg,#2f2c7a 0%,#6e3670 52%,#c2542f 100%);box-shadow:0 22px 44px -18px rgba(58,52,134,.7);overflow:hidden}
+.summary::after{content:"";position:absolute;inset:auto -40px -50px auto;width:220px;height:120px;background:rgba(255,255,255,.08);clip-path:polygon(0 100%,30% 30%,45% 55%,65% 0,100% 100%);pointer-events:none}
+.summary .big{font-size:48px;font-weight:800;letter-spacing:-.04em}
+.seg{border-radius:12px}.seg button{border-radius:9px}
 
-/* map */
-.maptoggle button{border-radius:8px}
-.leg{border-radius:10px}
-
-/* infos */
-.hostintro{background:linear-gradient(100deg,var(--mt-soft),color-mix(in srgb,var(--sky-soft) 70%,transparent))}
-.note{border-left:4px solid var(--ys)}
+/* ---- map & infos ---- */
+.mapcard{border-radius:22px}
+.maptoggle button{border-radius:999px;padding:6px 12px}
+.leg{border-radius:14px}
+.leg .ic{transition:transform .35s var(--ease-pop)}
+.leg:hover .ic{transform:scale(1.12) rotate(-8deg)}
+.hostintro{border-radius:22px;background:linear-gradient(110deg,var(--mt-soft),color-mix(in srgb,var(--sky-soft) 70%,transparent))}
+.hostic{animation:wave 3s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:none}70%{transform:rotate(14deg)}80%{transform:rotate(-8deg)}90%{transform:rotate(10deg)}}
+.box{border-radius:20px;border-top:0;position:relative;overflow:hidden}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c,var(--line))}
+.note{border-radius:18px;border-left:0;background:linear-gradient(110deg,var(--ys-soft),color-mix(in srgb,var(--ys-soft) 40%,transparent));padding:14px 18px}
+.note::before{content:"🐻 ";font-size:16px}
+.hlist li{border-radius:18px}
+.hdays details{border-radius:16px}
 th{background:color-mix(in srgb,var(--bg) 70%,var(--surface))}
 
-/* bolder accents */
-.tabs button[aria-selected="true"]{background:color-mix(in srgb,var(--tc,var(--sky)) 13%,transparent)}
-.stats>div{background:linear-gradient(180deg,color-mix(in srgb,var(--cs) 75%,var(--surface)),var(--surface) 85%)}
-.who span{background:color-mix(in srgb,var(--surface) 85%,transparent)}
-h3.sec::before{content:"";width:22px;height:4px;border-radius:4px;align-self:center;background:linear-gradient(90deg,var(--jh),var(--ys))}
-.wx .bar{height:7px;border-radius:7px}
-.wx .bar span{border-radius:7px}
+/* ---- motion: tab entrance stagger ---- */
+.panel:not([hidden])>*{animation:rise .5s var(--ease-pop) both}
+.panel:not([hidden])>*:nth-child(2){animation-delay:.04s}.panel:not([hidden])>*:nth-child(3){animation-delay:.08s}.panel:not([hidden])>*:nth-child(4){animation-delay:.12s}.panel:not([hidden])>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel:not([hidden])>*,.progress span,.hostic,.opt.chosen::after,.tabs .badge{animation:none!important}.tabs button,.brand svg,.stats>div{transition:none!important}}
 </style>
 </head>
 <body>
