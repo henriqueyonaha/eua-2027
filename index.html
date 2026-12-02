@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#f7f3ec">
 <script>window.RO=true</script>
 <title>Viagem EUA 2027</title>
 <script>try{var t=JSON.parse(localStorage.getItem("rw-theme")||"null");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
@@ -14,37 +14,49 @@
 <style>
 /* Layout: national-park field guide. Sticky top bar with colored tabs; each region owns one color (lake green, rodeo rust, geyser ochre, valley violet). */
 :root{
-  --bg:#f6f4ef; --surface:#fffdf9; --ink:#28211b; --muted:#6a6157; --line:#e0d9cd;
-  --mn:#2e8a62; --mn-soft:#ddf1e6;          /* Minnesota lakes */
-  --jh:#c8522d; --jh-soft:#fbe4da;          /* Jackson, rodeo rust */
-  --ys:#d39a12; --ys-soft:#fcefcc;          /* Yellowstone canyon ochre */
-  --mt:#7353b5; --mt-soft:#ece5fa;          /* Paradise Valley dusk */
-  --sky:#2e86b5; --sky-soft:#dcedf7;        /* Grand Prismatic blue */
-  --alert:#b23a2a; --alert-soft:#fbe1dc;
-  --sky1:#bfe0f2; --sky2:#ffe1b8; --sky3:#ffc9a8;
-  --mtn1:#8fb3c0; --mtn2:#5b8a8c; --mtn3:#2f5a4e; --snow:#ffffff; --bison:#3b2b20;
-  --water:#4fa3c7; --steam:#ffffff; --sun:#f2b33d; --rock:#d8b47a; --prism1:#2c8fc0; --prism2:#f0bd2e; --prism3:#e0662c;
-  --land:#efe8da; --land2:#e6ddca; --park:#bfe0c6;
+  --bg:#f7f3ec; --surface:#ffffff; --ink:#1e2a2f; --muted:#5d686c; --line:#e7e0d3;
+  --mn:#1c7d63; --mn-soft:#dcf0e7;          /* Minnesota lakes, spruce green */
+  --jh:#c24f2c; --jh-soft:#fce5da;          /* Jackson, rodeo terracotta */
+  --ys:#a8730a; --ys-soft:#fcefcf;          /* Yellowstone canyon ochre */
+  --mt:#6a4bb8; --mt-soft:#ede6fb;          /* Paradise Valley dusk */
+  --sky:#256fa3; --sky-soft:#dcebf6;        /* Grand Prismatic blue */
+  --alert:#b8362a; --alert-soft:#fce2dd;
+  --sky1:#a6d2f0; --sky2:#ffe0b6; --sky3:#fdb894;
+  --mtn1:#93b4c6; --mtn2:#5a8790; --mtn3:#2c5a50; --snow:#ffffff; --bison:#3a2a1f;
+  --water:#4aa2cc; --steam:#ffffff; --sun:#f4b23a; --rock:#d8b47a; --prism1:#2c8fc0; --prism2:#f0bd2e; --prism3:#e0662c;
+  --land:#f1eadc; --land2:#e8dfcc; --park:#c2e3c9;
+  --shadow-sm:0 1px 2px rgba(30,42,47,.05),0 2px 8px -2px rgba(30,42,47,.07);
+  --shadow:0 2px 4px rgba(30,42,47,.04),0 14px 32px -14px rgba(30,42,47,.24);
+  --glow1:rgba(37,111,163,.10); --glow2:rgba(244,178,58,.13);
+  --topbar:rgba(255,255,255,.9);
   --font-display:"Zilla Slab","Rockwell",Georgia,serif;
   --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-data:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --radius:12px;
+  --radius:16px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#16140f; --surface:#211d18; --ink:#efe8dd; --muted:#aa9f92; --line:#3a342c;
-  --mn:#62c597; --mn-soft:#183026; --jh:#f08a63; --jh-soft:#3a2219; --ys:#f0bf4a; --ys-soft:#372b12; --mt:#ad94ec; --mt-soft:#272038;
-  --sky:#71bde6; --sky-soft:#162a36; --alert:#f08a78; --alert-soft:#3c211c;
-  --sky1:#1c2c38; --sky2:#3a2a20; --sky3:#40261f; --mtn1:#3d5258; --mtn2:#2d4444; --mtn3:#1d3530; --snow:#d4dad8; --bison:#0c0a08;
-  --water:#2c6680; --steam:#d8dedd; --sun:#d39a35; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
-  --land:#262219; --land2:#2e2920; --park:#22382a;
+  --bg:#0e1418; --surface:#162026; --ink:#e7eef0; --muted:#9aa9ae; --line:#26343b;
+  --mn:#5cd0a5; --mn-soft:#12302a; --jh:#f39572; --jh-soft:#37211b; --ys:#f2c45c; --ys-soft:#30280f; --mt:#b49ff2; --mt-soft:#231f3b;
+  --sky:#78c3ec; --sky-soft:#122a3a; --alert:#f48c7b; --alert-soft:#3a1f1c;
+  --sky1:#15263a; --sky2:#33293a; --sky3:#4a2c2c; --mtn1:#33505c; --mtn2:#26424a; --mtn3:#173430; --snow:#d4dde0; --bison:#070a0b;
+  --water:#2c6a88; --steam:#d8e0e2; --sun:#e0a23a; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
+  --land:#172026; --land2:#1b252b; --park:#1b3a30;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 2px 8px -2px rgba(0,0,0,.3);
+  --shadow:0 2px 4px rgba(0,0,0,.2),0 16px 36px -14px rgba(0,0,0,.6);
+  --glow1:rgba(120,195,236,.07); --glow2:rgba(180,159,242,.07);
+  --topbar:rgba(22,32,38,.9);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#16140f; --surface:#211d18; --ink:#efe8dd; --muted:#aa9f92; --line:#3a342c;
-  --mn:#62c597; --mn-soft:#183026; --jh:#f08a63; --jh-soft:#3a2219; --ys:#f0bf4a; --ys-soft:#372b12; --mt:#ad94ec; --mt-soft:#272038;
-  --sky:#71bde6; --sky-soft:#162a36; --alert:#f08a78; --alert-soft:#3c211c;
-  --sky1:#1c2c38; --sky2:#3a2a20; --sky3:#40261f; --mtn1:#3d5258; --mtn2:#2d4444; --mtn3:#1d3530; --snow:#d4dad8; --bison:#0c0a08;
-  --water:#2c6680; --steam:#d8dedd; --sun:#d39a35; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
-  --land:#262219; --land2:#2e2920; --park:#22382a;
+  --bg:#0e1418; --surface:#162026; --ink:#e7eef0; --muted:#9aa9ae; --line:#26343b;
+  --mn:#5cd0a5; --mn-soft:#12302a; --jh:#f39572; --jh-soft:#37211b; --ys:#f2c45c; --ys-soft:#30280f; --mt:#b49ff2; --mt-soft:#231f3b;
+  --sky:#78c3ec; --sky-soft:#122a3a; --alert:#f48c7b; --alert-soft:#3a1f1c;
+  --sky1:#15263a; --sky2:#33293a; --sky3:#4a2c2c; --mtn1:#33505c; --mtn2:#26424a; --mtn3:#173430; --snow:#d4dde0; --bison:#070a0b;
+  --water:#2c6a88; --steam:#d8e0e2; --sun:#e0a23a; --rock:#7e6645; --prism1:#24729a; --prism2:#bf9426; --prism3:#b25226;
+  --land:#172026; --land2:#1b252b; --park:#1b3a30;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 2px 8px -2px rgba(0,0,0,.3);
+  --shadow:0 2px 4px rgba(0,0,0,.2),0 16px 36px -14px rgba(0,0,0,.6);
+  --glow1:rgba(120,195,236,.07); --glow2:rgba(180,159,242,.07);
+  --topbar:rgba(22,32,38,.9);
   color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -451,6 +463,88 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 tr.rec td:first-child{font-weight:700;color:var(--mn)}
 .sources{display:grid;gap:6px;font-size:13.5px;padding-left:18px;margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- Visual polish v2: softer surfaces, layered shadows, glassy top bar ---- */
+body{background:radial-gradient(1100px 520px at 8% -8%,var(--glow1),transparent 62%),radial-gradient(900px 480px at 100% 4%,var(--glow2),transparent 58%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ys-soft);color:var(--ink)}
+.topbar{background:var(--topbar);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(0,0,0,.35)}
+.topbar::after{height:3px;background:linear-gradient(90deg,var(--sky),var(--mn) 22%,var(--jh) 48%,var(--ys) 72%,var(--mt));opacity:.9}
+.tabarrow.l{background:linear-gradient(90deg,var(--surface) 55%,transparent)}
+.tabs button{border-radius:10px 10px 0 0;letter-spacing:.005em}
+.tabind{height:3px;border-radius:3px}
+@media (hover:hover){.tabs button:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}}
+.themebtn{box-shadow:var(--shadow-sm)}
+.brand{letter-spacing:-.005em}
+
+/* cards: lighter borders + soft depth */
+.day,.opt,.pcard,.rcard,.task,.box,.wxf,.wxb,.brows,.mapcard,.tablewrap,.hlist li,.hdays details,.pnav a,.who span,.pempty,.zoomctl{border-color:color-mix(in srgb,var(--line) 80%,transparent);box-shadow:var(--shadow-sm)}
+@media (hover:hover){
+  .pcard:hover,.rcard:hover,.wx:hover,.opt:hover,.phase:hover .front{box-shadow:var(--shadow)}
+  .day:hover,.task:hover{box-shadow:var(--shadow)}
+  .pnav a:hover{box-shadow:var(--shadow)}
+}
+.opt.chosen{box-shadow:0 0 0 1.5px var(--c),var(--shadow)}
+
+/* hero */
+.hero{border:0;box-shadow:var(--shadow)}
+.hero h1{letter-spacing:-.018em}
+.stats{background:color-mix(in srgb,var(--line) 70%,transparent)}
+.stats>div{border-top-width:3px}
+.stats .v{font-size:30px;letter-spacing:-.01em}
+.cd span{border-radius:7px;padding:2px 7px}
+
+/* section heads */
+.panel-head{border-left:0;padding-left:18px;position:relative}
+.panel-head::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:5px;background:linear-gradient(180deg,var(--c,var(--ys)),color-mix(in srgb,var(--c,var(--ys)) 35%,transparent))}
+.panel-head h2{letter-spacing:-.012em}
+
+/* phases */
+.phase .face{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 14%,transparent)}
+.phase .back{box-shadow:inset 0 0 0 2px var(--cs),var(--shadow-sm)}
+
+/* days */
+.day .date{background:linear-gradient(180deg,var(--cs),color-mix(in srgb,var(--cs) 55%,var(--surface)))}
+.day .date .d{letter-spacing:-.02em}
+.act{border-left-width:3px;border-radius:0}
+.drive{border-radius:6px}
+
+/* lodging */
+.stay-head{background:linear-gradient(100deg,var(--cs),color-mix(in srgb,var(--cs) 40%,transparent))}
+.choose{border-radius:10px;transition:background-color .18s,color .18s,border-color .18s}
+
+/* passeios / restaurantes */
+.pcard{border-top-width:3px}
+.rcard{border-left-width:4px}
+.pseg{border-radius:12px}
+.pseg button{border-radius:9px}
+.pseg button[aria-pressed="true"]{box-shadow:var(--shadow-sm)}
+.chipbtn{box-shadow:var(--shadow-sm)}
+.chipbtn[aria-pressed="true"]{box-shadow:0 4px 12px -6px var(--c,var(--ink))}
+
+/* checklist */
+.progress{height:8px;border-radius:8px;background:color-mix(in srgb,var(--line) 80%,transparent)}
+.progress span{border-radius:8px;background:linear-gradient(90deg,var(--mn),var(--sky),var(--mt))}
+
+/* budget summary: deep dusk gradient, legible in both themes */
+.summary{background:radial-gradient(120% 90% at 100% 0%,rgba(255,196,120,.28),transparent 55%),linear-gradient(150deg,#3a3486 0%,#7a3b6e 55%,#c2542f 100%);box-shadow:0 18px 40px -18px rgba(58,52,134,.65)}
+.brow input{border-radius:8px}
+.bgroup{letter-spacing:.11em}
+
+/* map */
+.maptoggle button{border-radius:8px}
+.leg{border-radius:10px}
+
+/* infos */
+.hostintro{background:linear-gradient(100deg,var(--mt-soft),color-mix(in srgb,var(--sky-soft) 70%,transparent))}
+.note{border-left:4px solid var(--ys)}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--surface))}
+
+/* bolder accents */
+.tabs button[aria-selected="true"]{background:color-mix(in srgb,var(--tc,var(--sky)) 13%,transparent)}
+.stats>div{background:linear-gradient(180deg,color-mix(in srgb,var(--cs) 75%,var(--surface)),var(--surface) 85%)}
+.who span{background:color-mix(in srgb,var(--surface) 85%,transparent)}
+h3.sec::before{content:"";width:22px;height:4px;border-radius:4px;align-self:center;background:linear-gradient(90deg,var(--jh),var(--ys))}
+.wx .bar{height:7px;border-radius:7px}
+.wx .bar span{border-radius:7px}
 </style>
 </head>
 <body>
