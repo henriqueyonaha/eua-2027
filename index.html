@@ -858,10 +858,12 @@ body.srch-open{overflow:hidden}
   <div class="panel-head"><h2>Dia a dia</h2><p>No máximo duas atividades principais por dia. Cada dia mostra onde dormir, o tempo de carro e os passeios ligados.</p></div>
   <div class="route" id="route" role="group" aria-label="Filtrar dias por trecho">
     <button class="stop" data-phase="all" aria-pressed="true"><span class="dot"></span><span class="nm">Viagem toda</span><span class="dt">25/05 a 08/06</span></button>
-    <button class="stop c-mn" data-phase="mn" aria-pressed="false"><span class="dot"></span><span class="nm">Fergus Falls</span><span class="dt">26 a 30/05</span></button>
-    <button class="stop fly c-jh" data-phase="jh" aria-pressed="false"><span class="dot"></span><span class="nm">Jackson e Grand Teton</span><span class="dt">31/05 a 02/06 e 08/06</span></button>
-    <button class="stop c-ys" data-phase="ys" aria-pressed="false"><span class="dot"></span><span class="nm">Travessias</span><span class="dt">03 e 07/06</span></button>
-    <button class="stop c-mt" data-phase="mt" aria-pressed="false"><span class="dot"></span><span class="nm">Cabana em Island Park</span><span class="dt">03 a 07/06</span></button>
+    <button class="stop c-mn" data-phase="mn" aria-pressed="false"><span class="dot"></span><span class="nm">Fergus Falls</span><span class="dt">25 a 30/05</span></button>
+    <button class="stop fly c-jh" data-phase="jh1" aria-pressed="false"><span class="dot"></span><span class="nm">Jackson e Grand Teton</span><span class="dt">31/05 a 02/06</span></button>
+    <button class="stop c-ys" data-phase="ys1" aria-pressed="false"><span class="dot"></span><span class="nm">Travessia até a cabana</span><span class="dt">03/06</span></button>
+    <button class="stop c-mt" data-phase="mt" aria-pressed="false"><span class="dot"></span><span class="nm">Cabana em Island Park</span><span class="dt">04 a 06/06</span></button>
+    <button class="stop c-ys" data-phase="ys2" aria-pressed="false"><span class="dot"></span><span class="nm">Descida por Idaho</span><span class="dt">07/06</span></button>
+    <button class="stop fly c-jh" data-phase="jh2" aria-pressed="false"><span class="dot"></span><span class="nm">Volta</span><span class="dt">08/06</span></button>
   </div>
   <div class="days" id="days"></div>
 </section>
@@ -1765,7 +1767,7 @@ body.srch-open{overflow:hidden}
   }
   let phase = "all";
   function renderDays(){
-    $("#days").innerHTML = DAYS.filter(d => phase==="all" || d.p===phase).map(d => {
+    $("#days").innerHTML = DAYS.filter(d => phase==="all" || d.p===phase || d.p+(d.m==="jun" && +d.d>=7 ? "2" : "1")===phase).map(d => {
       const sleep = stayName(d);
       const ps = d.ps.map(id => PMAP[id]).filter(Boolean);
       return '<article class="day c-'+d.p+'">'+
@@ -1788,7 +1790,7 @@ body.srch-open{overflow:hidden}
     card.querySelector(".front").setAttribute("aria-hidden", String(on)); card.querySelector(".back").setAttribute("aria-hidden", String(!on));
     const f = card.querySelector((on ? ".back" : ".front") + " .pflip"); if(f && e.target.closest(".pflip")) setTimeout(() => f.focus({preventScroll:true}), 350);
   }));
-  $$("[data-gophase]").forEach(b => b.addEventListener("click", () => { phase = b.dataset.gophase; $$(".stop").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.phase===phase))); renderDays(); showTab("roteiro"); }));
+  $$("[data-gophase]").forEach(b => b.addEventListener("click", () => { phase = ({jh:"jh1", ys:"ys1"})[b.dataset.gophase] || b.dataset.gophase; $$(".stop").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.phase===phase))); renderDays(); showTab("roteiro"); }));
   $("#days").addEventListener("click", e => {
     const g = e.target.closest("[data-goto]"); if(!g) return;
     pf = "all"; preg = "all"; $("#preg").value = "all"; $$("[data-pf]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.pf==="all")));
