@@ -101,6 +101,8 @@ html.themefade, html.themefade *{transition:background-color .4s ease,color .4s 
 .roonly{display:none}.ro .roonly{display:block}.ro .rw{display:none}
 .ro .opt:not(.chosen) .choose{display:none}.ro .choose{pointer-events:none}
 .ro .want,.ro .fav,.ro .ups,.ro #resetBudget,.ro .task input{display:none!important}
+.ro .task{grid-template-columns:minmax(0,1fr) auto}.ro .task .when{grid-column:2;grid-row:1;justify-self:end}
+@media (max-width:620px){.ro .task{grid-template-columns:minmax(0,1fr)}.ro .task .when{grid-column:1;grid-row:auto;justify-self:start}}
 .ro .brow input,.ro #fx{border-color:transparent;background:transparent;pointer-events:none;-moz-appearance:textfield}
 .ro .brow input::-webkit-inner-spin-button,.ro #fx::-webkit-inner-spin-button{display:none}
 .tabslider{position:relative;flex:1;min-width:0;display:flex;align-items:stretch}
